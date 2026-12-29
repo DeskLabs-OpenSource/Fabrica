@@ -1,7 +1,8 @@
 # Lições
 
 > O catálogo de erros já pagos e a regra que cada um gerou. As regras do manual apontam para
-> cá. Regra sem erro de origem não entra.
+> cá. Só entra aqui defeito que existiu: medido, ou lido no código, e a lição diz qual. Regra de outra classe (identidade, contrato, experimental)
+> mora no capítulo, com a classe escrita.
 
 ## Como ler
 
@@ -12,6 +13,8 @@
 - Os erros estão descritos sem números e sem nomes: o que interessa é reconhecer a situação.
 
 ## Como acrescentar
+
+Detalhe de falha de segurança aberta só entra depois do conserto publicado.
 
 Uma linha nova precisa de três coisas: o que aconteceu de fato, a regra que evita, e como a
 regra é cobrada (uma cerca, um teste, um job, ou "revisão"). Se a cobrança é "revisão", a regra
@@ -146,7 +149,7 @@ também entra na lista "o que o CI não vê" do produto.
 
 ## K. Fundação
 
-Lições da própria fundação do P2. Nenhuma tem cerca: são cobradas pelo método
+Lições da própria fundação do P2. As que não citam teste nem item da régua são cobradas pelo método
 ([`manual/00-o-metodo.md`](manual/00-o-metodo.md)).
 
 | Nº | O que aconteceu | Regra | Como se cobra | Onde ver |
@@ -218,7 +221,7 @@ Erros do P1 que os capítulos 04, 06 e 08 narram.
 | Nº | O que aconteceu | Regra | Como se cobra | Onde ver |
 |---|---|---|---|---|
 | M1 | Uma proibição visual existia só em prosa, e os próprios componentes de base a violavam | Proibição visual mecânica vira cerca no primeiro commit | Cerca | — |
-| M2 | As fontes eram baixadas de serviço externo na construção, e a construção caía quando ele não respondia | Fonte versionada no repositório | Revisão | — (a referência ainda baixa) |
+| M2 | As fontes eram baixadas de serviço externo na construção, e a construção caía quando ele não respondia | Fonte versionada no repositório | Cerca | `fences/fonts-are-vendored.test.ts` |
 | M3 | Um gráfico usava um token de cor que não existia e sumia da tela, com tudo verde | Token consumido tem de existir | Teste | — |
 | M4 | A marca de quem revende era gravada na construção, e aparecia errada na instalação dele | Marca é lida em tempo de execução | Teste | — |
 | M5 | O segundo fator era forçado ao administrador, e toda instalação nova recebia um bloqueio de tela cheia que ninguém anunciou | Segurança opcional nasce desligada e se liga pela tela | Revisão | — |
@@ -269,3 +272,61 @@ ferramenta de orquestração.
 | O18 | P2: na segunda empresa da mesma instalação (a do DeskVoice), a aprovação para contratar agente nasceu desligada; a conta de assinatura não atravessou de uma empresa para a outra, e a empresa nova nasceu sem segredo nenhum; e o agente contratado sem conta ficou em verificação com "The lifecycle step failed", a causa só no registro do processo | Montar uma empresa nova é um procedimento com passos próprios: ligar a aprovação, o dono entrar com a conta, conferir a causa no registro do processo | Capítulo 14, ordem de montagem | — |
 | O19 | P1: um agente novo foi criado copiando a configuração de outro e herdou a credencial pessoal do dono; outros quatro agentes do time ainda a carregavam | O ambiente do agente é montado do zero, com a credencial da conta de robô; nunca copiado | Conformidade 15.5 e 15.7 | — |
 | O20 | P2: os vigias sem IA do primeiro time tinham a empresa fixa no código e precisaram virar parâmetro para servir à segunda | Vigia recebe a empresa como parâmetro desde o primeiro dia | Capítulo 14, vigias | — |
+
+## Q. Autonomia do produto
+
+Do que os dois produtos ensinaram sobre agentes que trabalham sozinhos. Nos grupos Q a T, "achado de
+leitura" quer dizer que o defeito foi visto no código e não reproduzido. Não existe grupo P: P1 e P2
+são os produtos.
+
+| Nº | O que aconteceu | Regra | Como se cobra | Onde ver |
+|---|---|---|---|---|
+| Q1 | P1: um laço de retorno media se o aviso à equipe adiantava a resposta. A consulta filtrava por um valor que o próprio banco não aceita: vinha sempre vazia, sem erro, e a medida nunca existiu. O teste cobria só o cálculo. Achado de leitura | Todo laço de retorno é provado com um caso que passa pelo banco real e aparece na medida. Zero amostras é alarme, e não ausência de problema | Conformidade 16.9 | — |
+| Q2 | P1: do outro lado da conversa havia outro atendimento automático. Os dois robôs se responderam sozinhos por uma hora. Todas as travas olhavam uma resposta por vez, e cada uma era legítima | Além do teto por passo, há teto por unidade de trabalho numa janela. Ao bater, pausa e avisa uma pessoa | Conformidade 17.4 | — |
+| Q3 | P1: passar o caso a uma pessoa ligava três travas. A rota de devolver ao agente soltava uma e respondia sucesso, e o agente ficava mudo | Uma função só devolve o caso, chamada pela tela e pela ferramenta, e desfaz tudo o que a ida fez. O teste confere que o agente volta a responder | Conformidade 17.6 | — |
+| Q4 | P2: editar um agente sobrescreve a definição. A ligação guarda qual agente atendeu, e não com que instrução: não há como comparar nem voltar. Achado de leitura | A definição do agente é versionada e imutável, e a execução guarda a versão com que nasceu | Conformidade 17.2 | `apps/voice/src/agent-test.ts` (só o resumo por hash, nos testes) |
+| Q5 | P1: o mesmo estado "falhou" queria dizer "cancelado por regra" num tipo de tarefa e "acabaram as tentativas" em outro, na mesma tabela. P2: o mesmo estado é escrito de dois jeitos em tabelas diferentes. Achado de leitura | Cancelado, recusado e falhou são estados distintos, com motivo próprio, e o vocabulário é um só, conferido entre banco e código | Conformidade 16.3 | — |
+| Q6 | P1: uma ação adiada aparecia como sucesso, e a pessoa concluía que tinha saído | O todo só é sucesso se todos os passos foram. Adiado e parcial têm nome próprio, na tela também | Conformidade 16.3 | — |
+| Q7 | P2: a pessoa fecha uma pendência com uma nota, e a nota não chega ao agente. Na ligação seguinte o assunto só some da lista de abertos. Achado de leitura | O que a pessoa resolveu volta ao agente como resultado, ligado à execução que pediu | Conformidade 17.7 | — |
+
+## R. Interoperabilidade
+
+Da única integração escrita entre os dois produtos, a agenda do P1 marcada pelo P2. O que já foi
+exercitado entre os dois lados está no [capítulo 17](manual/17-interoperabilidade.md), em "Estado deste
+capítulo".
+
+| Nº | O que aconteceu | Regra | Como se cobra | Onde ver |
+|---|---|---|---|---|
+| R1 | P2: o conector remarcava sem chave de repetição, com um comentário dizendo que o P1 a ignorava. O P1 passou a respeitá-la no dia seguinte ao da entrada do conector, e o comentário continuou valendo por semanas. No sentido contrário, um P1 mais antigo ignora a chave sem avisar | O par declara o que respeita quando é perguntado, por versão e por operação. Suposição sobre o outro produto não mora em comentário | Conformidade 18.4, 18.5 | `packages/tools/src/connectors/deskcomm-agenda.ts` |
+| R2 | P2 e P1: o identificador da ligação não chegava ao P1 na mensagem, na nota nem no compromisso, e o compromisso criado não ficava na linha do tempo da ligação. Ninguém ligava um caso ao outro. Achado de leitura | O identificador de correlação viaja em todo pedido e é gravado dos dois lados. O que o par devolve de identificável é gravado em quem pediu | Conformidade 18.8 | — |
+| R3 | P1 e P2: cada lado da integração de agenda tinha testes, com um substituto do outro feito a partir da leitura do código. Só três leituras tinham sido medidas contra um P1 real, antes de o conector entrar. Marcar e remarcar não tinham, e os defeitos S2 e S3 passaram pelas duas suítes | Integração só está provada depois que os dois lados reais se falam. Até lá, fica na lista do que não foi exercitado | Conformidade 18.13 | `packages/tools/src/connectors/deskcomm-agenda.test.ts` |
+| R4 | P1: a entrada de webhook do produto não entende a saída do próprio produto: procura no topo do corpo os campos que a saída põe num bloco interno. P2: o cliente MCP recusava uma ferramenta do servidor do próprio P2, por causa de dois campos comuns do esquema. Achado de leitura | Formato entre produtos segue padrão aberto, com vetores de conformidade comuns. Quem produz testa com o consumidor da família | Conformidade 18.10 | `packages/tools/src/mcp/schema.ts` |
+| R5 | P1 e P2: os dois recusam destino privado, como devem. Por isso, dois produtos na mesma VPS não se alcançam pela rede interna, e quem instala os dois esbarra nisso | O caminho entre vizinhos é o domínio público com HTTPS, e está documentado. A guarda não se afrouxa para o irmão | Conformidade 18.12 | `docs/guides/na-mesma-vps-do-crm.md` |
+| R6 | P2: o resumo da ligação vai para o P1 como nota, e apagar os dados no P2 não apaga lá. A tela avisa | O que sai para outro produto entra numa lista. O apagamento atravessa como evento, ou a tela diz que não atravessa | Conformidade 18.11 | `apps/routines/src/routines/deliver_crm_note.ts` |
+
+## S. Confiabilidade da autonomia
+
+| Nº | O que aconteceu | Regra | Como se cobra | Onde ver |
+|---|---|---|---|---|
+| S1 | P1 e P2: a mensagem cujo envio passava do prazo era tratada como não enviada. Num, a fila trocava a chave e tentava de novo; no outro, a rotina repetia sem chave, e o agente dizia que não tinha conseguido. A mensagem podia ter saído. Achado de leitura | Depois que o pedido saiu, sem resposta clara o efeito é `unknown`. Só sai daí por consulta, por repetição com a mesma chave em receptor que a respeita, ou por uma pessoa | Conformidade 19.1, 19.2 | `packages/tools/src/connectors/deskcomm-agenda.ts` |
+| S2 | P1: a ferramenta que acha horário e marca conferia a vaga antes do recibo. A repetição com a mesma chave achava o horário ocupado pela própria marcação e respondia que não estava livre. Achado de leitura | O recibo da chave é lido antes de qualquer pré-condição | Conformidade 19.4 | — |
+| S3 | P2: repetir a mesma marcação gerava chave nova, e a remarcação não levava nenhuma. O outro lado sabia deduplicar e não tinha com quê. O primeiro conserto guarda a chave na memória do processo, e ela não sobrevive a uma queda. Achado de leitura | A chave é da operação, gravada no banco antes do efeito, e igual em toda repetição enquanto o efeito estiver incerto | Conformidade 19.3 | — |
+| S4 | P1 respondia "criado" mesmo com a mensagem na fila ou com falha, e punha o estado no corpo. P2 lia só o código de sucesso e dizia "enviada". Achado de leitura | Aceito não é feito. Quem responde separa os dois; quem lê procura o estado do efeito, e não o do transporte | Conformidade 19.5 | — |
+| S5 | P2 desistia da chamada antes do prazo que P1 dava ao provedor. Um provedor lento bastava para um efeito certo virar dúvida. Achado de leitura | O prazo de quem chama é maior que a soma dos prazos de dentro, ou a resposta é "aceito, consulte" | Conformidade 19.5 | — |
+| S6 | P2: a tarefa em execução quando o processo caía só voltava à fila na partida, e só se já fosse velha. Reinício rápido a deixava presa até outra partida, e a saúde não olhava esse estado. Achado de leitura | Reserva tem prazo no banco e recolhimento contínuo. Reserva vencida aparece na saúde | Conformidade 19.6 | `apps/routines/src/runner.ts` (o limite está escrito no próprio arquivo) |
+| S7 | P1: um trabalho mais longo que a reserva, e saudável, era dado por morto. Duas execuções responderam à mesma pessoa | A reserva tem token e batida, a batida tem teto, e toda escrita final confere o token | Conformidade 19.6 | — |
+| S8 | P1: um arquivo derrubava o processo antes de o erro ser devolvido, e só erro devolvido somava tentativa. O evento voltava com o contador em zero e derrubou o processo centenas de vezes | A tentativa conta na reserva ou no recolhimento, e não só na falha educada. Quem reserva confere o máximo | Conformidade 19.7 | — |
+| S9 | P1: a tarefa que só esperava (a janela, a conexão, o saldo) gastava as tentativas esperando | Adiar é um desfecho próprio: marca a hora e não gasta tentativa | Conformidade 19.7 | — |
+| S10 | P1: a nova tentativa vinha sem espera, e um limite passageiro do provedor matou uma leva de tarefas em segundos. P2: a tarefa que esgota as tentativas fica marcada na fila, os passos seguintes não acontecem, e quase nenhuma abre pendência (achado de leitura) | Recuo crescente entre tentativas. A falha definitiva e a pendência visível são gravadas na mesma transação | Conformidade 19.8 | — |
+| S11 | P2: o fim da ligação era gravado numa transação e as tarefas seguintes em outras. Uma falha entre elas deixa a ligação encerrada sem resumo nem revisão, e nada a procura. Os outros encerramentos do produto fazem tudo junto. Achado de leitura | O estado final, o evento e o próximo passo entram na mesma transação | Conformidade 19.9 | `apps/voice/src/ivr-session.ts` (o encerramento que faz junto) |
+| S12 | P1: o recibo guardava "falhou" como resposta final de um envio que podia ter saído, e a mesma chave repetia essa resposta pela validade inteira. Achado de leitura | O recibo guarda o efeito. `unknown` pode mudar para `applied` ou `not_applied`; os outros não mudam | Conformidade 19.4 | — |
+
+## T. Avaliação da autonomia
+
+| Nº | O que aconteceu | Regra | Como se cobra | Onde ver |
+|---|---|---|---|---|
+| T1 | P1: um caso posto na bateria esperando reprovar passou pelo agente, porque o modelo reescreveu a consulta antes de chamar a busca. A ferramenta, medida com o texto original, devolvia zero | O caso pelo agente e a chamada direta da ferramenta, com o mesmo texto cru, são uma prova só | Conformidade 20.4 | — |
+| T2 | P2: quem mudava as instruções de um agente só descobria que tinha quebrado algo numa ligação de verdade. O motor simulado segue roteiro e não lê instruções | O motor simulado prova a tubulação. O agente se avalia com o modelo, as instruções e as ferramentas que atendem, e a rodada fica marcada como velha quando a configuração muda | Conformidade 20.5 | `apps/voice/src/agent-test.ts` |
+| T3 | P2: no teste por voz, a trava de efeito externo valia só durante a conversa. As rotinas do fim da ligação ainda mandariam aviso e relatório. Achado na revisão, antes de publicar | A trava de efeito vale até a última rotina da demanda. Ferramenta sem resposta escrita reprova o teste, e não vai para a produção | Conformidade 20.7 | `docs/decisions/0024-playground-de-ligacao.md` |
+| T4 | Uma decisão entregue a um modelo passou para outro, mais barato, sem conjunto de casos. O custo caiu, e a qualidade não foi medida | Trocar modelo, instrução ou ferramenta pede o conjunto de casos antes e depois, com critério escrito antes e piso absoluto para o dano | Conformidade 20.5 | — |
+| T5 | A amostra de casos reais que serviria para validar um classificador não tinha nenhum exemplo do que ele procura. Um que respondesse sempre "não" acertaria tudo | O conjunto contém o dano e o caso legítimo parecido, em pares que diferem num fato só. A régua reprova quem responde sempre igual | Conformidade 20.6 | — |
