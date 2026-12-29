@@ -58,6 +58,14 @@ Pasta `fences/`. Cada arquivo abre com dono, motivo e data de revisão.
 | `welcome-does-not-checkout` | Sim |
 | `release-fragments-are-valid` | Sim |
 | `skills-mirror-is-in-sync` | Sim |
+| `fonts-are-vendored` | Sim, se houver painel |
+| `third-party-images-are-pinned` | Sim |
+| `secret-columns-are-encrypted` | Sim, trocando a lista de colunas |
+| `queue-consumers-listen` | Sim, se a fila for por notificação |
+| `tests-do-not-read-the-real-clock` | Sim |
+| `tests-do-not-pin-the-port` | Sim |
+
+A pasta tem outras, quase todas do domínio. Abra-a antes de escrever a sua: a lista acima envelhece.
 
 ## Núcleo
 
@@ -72,11 +80,29 @@ Pasta `fences/`. Cada arquivo abre com dono, motivo e data de revisão.
 | Cifra de segredos | `packages/core` | Nada |
 | Contexto de sessão e papéis | `apps/panel/src/server/context.ts` | Os papéis |
 
+## Autonomia e conectores
+
+A referência não cumpre os capítulos 15 a 19 inteiros: ela é anterior a eles. A última coluna
+anota o que falta, e não é completa: antes de trazer uma peça, meça-a pelo item da régua.
+
+| Peça | Caminho na referência | O que falta |
+|---|---|---|
+| Vaga reservada antes do efeito, por ferramenta | `packages/tools/src/run-tool.ts` | — |
+| Os três resultados de uma ferramenta | `packages/tools/src/types.ts` | — |
+| Passagem entre agentes | `packages/tools/src/handoff.ts` | Reconhecer a volta sem fato novo |
+| Fila | `packages/core/src/queue.ts`, `apps/routines/src/runner.ts` | Reserva com token, prazo e batida (lição S6) |
+| Fechamento do que ficou aberto depois de uma queda | `apps/voice/src/reconcile.ts` | — |
+| Memória entre ligações, com prazo | `packages/core/src/caller-memory.ts` | — |
+| Testes do agente, com resumo da configuração | `apps/voice/src/agent-test.ts` | Versão da definição (lição Q4) |
+| Conector com outro produto da família | `packages/tools/src/connectors/deskcomm-agenda.ts`, `docs/decisions/0022-conector-com-o-deskcomm-pelo-mcp.md` | A ligação real, com as duas instalações (lição R3) |
+| Chamada de saída que recusa destino privado | `packages/tools/src/net/safe-fetch.ts` | — |
+| Servidor MCP só de leitura | `apps/panel/src/app/api/mcp/route.ts` | Porta de escrita, com recibo |
+
 ## CI e versões
 
 | Peça | Caminho na referência | O que muda |
 |---|---|---|
-| Verificação com check agregador | `.github/workflows/ci.yml` | Os jobs de domínio |
+| Verificação com check agregador, instalador de verdade e testes de tela no navegador | `.github/workflows/ci.yml`, `apps/panel/test/e2e/` | Os jobs de domínio |
 | Mensagem que diz de quem é a culpa | `.github/actions/explain-failure/` | Nada |
 | Acolhida | `.github/workflows/welcome.yml` | O texto e o prazo medido |
 | Publicação de imagens | `.github/workflows/publish-image.yml` | Os nomes das imagens |
@@ -121,19 +147,22 @@ atualizadas a cada auditoria:
 - o resultado de cada item de [`conformidade.md`](conformidade.md), no relatório mais recente
   (arquivo `conformidade-<data>.md`).
 
-**Estado em 11/11/2026:** a primeira auditoria da referência foi feita e está numa contribuição
-ainda em revisão. Enquanto ela não entrar, a pasta de fundação não aparece no ramo principal.
+**Estado conferido em 29/12/2026,** na versão 0.76.0: os dois arquivos estão no ramo principal, em
+`docs/fundacao/`. A última auditoria é de 12/11/2026, e a referência mudou muito desde então: **o relatório
+dela diz menos do que o código faz hoje.** Confira a peça, e não só a linha.
 
 Antes de trazer uma peça, procure o item dela no relatório. Peça de item não conforme vale
 como aviso do que não fazer.
 
-O que a primeira auditoria mediu de mais importante, para ninguém copiar por engano:
+O que continuava aberto naquela data, para ninguém copiar por engano:
 
-- o instalador grava o canal estável como versão e constrói na VPS quando não há imagem;
 - o script que aplica a regra do ramo dá passagem ao administrador da organização;
-- sem domínio, o padrão do instalador publica o painel pelo endereço da máquina, sem conexão
-  segura;
-- as fontes do painel são baixadas de serviço externo na construção;
-- o job de imagens constrói e não sobe os processos;
-- não há teste que dirija o navegador, nem job que rode o instalador de verdade;
-- a retenção de dados pessoais não está escrita nem é executada.
+- a auditoria deixou itens de nível F não conformes, sem o aceite escrito do dono: a publicação veio
+  antes, fora da ordem do método;
+- nenhuma instalação, num servidor recém-criado, terminou pela linha única sem intervenção;
+- a conversa com outro produto da família não foi exercitada numa ligação real. O que já foi medido está no
+  [capítulo 17](manual/17-interoperabilidade.md).
+
+O que a primeira auditoria apontou e **já foi corrigido**: a instalação grava o número da versão, e não um
+canal; sem domínio, o padrão é o painel só local; as fontes estão no repositório; o CI roda o instalador de
+verdade e dirige o navegador; há rotina que executa a retenção de transcrições e gravações.
