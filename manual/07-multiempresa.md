@@ -55,7 +55,14 @@ passava em todas as cercas.
 ### 4. A organização vem de fonte confiável
 
 Da sessão, de uma chave de API, do segredo de um webhook, de um token no caminho. Nunca do corpo
-da requisição.
+da requisição. A única exceção é a chamada entre processos do mesmo produto.
+
+**Outro produto da família não é exceção.** A organização vem da credencial do vínculo, e o que ele diz
+sobre si no corpo é dado (capítulo 17, regra 5).
+
+**Token no caminho** só serve para receber de um terceiro que não consegue mandar cabeçalho. Ele escolhe
+a organização e não autoriza mais nada. Token de API e vínculo entre produtos vão em cabeçalho
+(capítulo 06).
 
 ### 5. A prova é de comportamento, e a lista de tabelas vem do catálogo
 

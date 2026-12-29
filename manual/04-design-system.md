@@ -71,8 +71,9 @@ Cada token declara os dois valores no mesmo lugar. Tema mantido em dois arquivos
 No primeiro produto, as fontes eram baixadas de um serviço externo durante a construção, e a
 construção caía quando o serviço não respondia. Passaram a ser arquivos do repositório.
 
-O segundo produto voltou a baixar de serviço externo, sem razão registrada. É uma regressão a
-corrigir, e o exemplo de por que as lições precisam estar num lugar só.
+O segundo produto nasceu baixando de serviço externo, sem razão registrada, e corrigiu: as fontes estão
+no repositório, com uma cerca (`fences/fonts-are-vendored.test.ts`). É o exemplo de por que as lições
+precisam estar num lugar só.
 
 ### 8. Texto de tela só em dicionário
 
@@ -115,8 +116,9 @@ As regras:
   mão diverge.
 - **O nome se escreve de um jeito,** e o README diz qual.
 
-**Não provado:** o primeiro produto tem marca e a guarda em mais de um lugar; o segundo ainda
-não tem nenhuma dessas peças. A lista acima é o mínimo proposto.
+**Não provado:** o primeiro produto tem marca e a guarda em mais de um lugar; o segundo a tem numa pasta
+só (`brand/`), com símbolo, logotipo claro e escuro, avatar e capa. A lista acima é o mínimo proposto,
+e nenhum dos dois foi medido contra ela.
 
 ## Se houver marca própria
 

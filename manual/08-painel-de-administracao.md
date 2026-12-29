@@ -7,9 +7,10 @@
 ## Estado deste capítulo
 
 Só o primeiro produto tem os dois painéis, e a separação existe no código e nos testes, sem um
-documento que a explique. O segundo produto tem um painel só e três papéis, e deixou "várias
-organizações pela tela" fora da fundação. As regras abaixo vêm de erro medido no primeiro; a
-ordem de construção é proposta.
+documento que a explique. O segundo produto nasceu com um painel só e três papéis, e deixou "várias
+organizações pela tela" fora da fundação; dias depois da publicação o pedido chegou, e ele decidiu
+abrir a administração da instalação (decisão `0021` dele). As regras abaixo vêm de erro medido no
+primeiro; a ordem de construção é proposta.
 
 ## Decisões do dono
 
@@ -168,8 +169,9 @@ de nível depois é caro, e foi um dos pedidos mais repetidos no primeiro produt
   provedores, porque sem elas a instalação não fica utilizável; depois equipe e segurança;
   auditoria e custo em seguida; o painel de várias organizações por último, quando o produto
   for servir mais de uma.
-- **Quando separar em dois painéis.** No segundo produto ainda é um. O critério proposto é a
-  resposta à primeira decisão do dono.
+- **Quando separar em dois painéis.** O segundo produto separou quando precisou servir mais de uma
+  organização, com uma área da instalação dentro do mesmo painel. O critério proposto é a resposta à
+  primeira decisão do dono.
 
 ## Origem
 

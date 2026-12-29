@@ -69,7 +69,7 @@ produto. A lei vence o manual.
 | Isolamento | Toda tabela tem organização, e há uma porta só | 07 |
 | Empacotamento | Nada se constrói na máquina do cliente | 12 |
 | Versionamento | O número responde ao que o operador precisa fazer | 12 |
-| Prova em par | Só para produto com agente de IA que usa ferramentas | 05 |
+| Prova em par | Só para produto com agente de IA que usa ferramentas | 05 e 19 |
 
 **Um nome, um assunto.** Nos dois produtos existe um arquivo com o mesmo nome e leis
 diferentes: num, é sobre o que o projeto opera e cobra; no outro, é sobre como agentes de código
@@ -77,7 +77,9 @@ trabalham. Produtos da família usam o mesmo nome para a mesma lei.
 
 ## Sistema vivo
 
-É a doutrina que define a família. Vale a pena tê-la inteira aqui.
+É a doutrina que define a família. Vale a pena tê-la inteira aqui. Como ela vira peça (estados, fila,
+aprovação, orçamento, memória) está nos capítulos [15](15-autonomia-do-produto.md),
+[16](16-orquestracao-de-agentes.md) e [18](18-confiabilidade-da-autonomia.md).
 
 **A raiz.** Chegou uma demanda. O sistema responde pela linha do tempo inteira, até a resolução
 ou um encerramento declarado.

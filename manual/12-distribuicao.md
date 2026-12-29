@@ -28,12 +28,10 @@ era atualizado.
 
 *Como se cobra:* uma cerca reprova serviço de produção sem imagem.
 
-**Divergência a resolver no segundo produto.** O instalador dele constrói na VPS quando a
-versão ainda não tem imagem publicada. É uma saída razoável durante a fundação, antes da
-primeira versão, e é o padrão que a lição acima proíbe depois dela. A revisão fria ainda achou
-que um desencontro no formato do nome da versão fazia toda atualização cair nesse caminho. A
-regra: depois da primeira versão publicada, instalar sem imagem é erro com mensagem clara, e
-não construção silenciosa.
+**Construir na VPS é saída só da fundação,** antes da primeira versão. O instalador do segundo produto
+construía sempre que faltava imagem, e a revisão fria achou que um desencontro no formato do nome da
+versão fazia toda atualização cair nesse caminho. Hoje ele para com erro. A regra: depois da primeira
+versão publicada, instalar sem imagem é erro com mensagem clara, e não construção silenciosa.
 
 ### 2. Publicar é ato do CI
 
@@ -67,8 +65,9 @@ não com o topo do ramo principal: o arquivo de composição e o kit de um commi
 com imagens de uma versão anterior é uma combinação que ninguém testou. Vale para a entrada de
 uma linha e para quem clonou à mão.
 
-**Divergência a resolver no segundo produto.** O instalador grava o canal estável como versão
-da instalação, e só o atualizador fixa um número depois.
+*O erro:* o instalador do segundo produto gravava o canal estável como versão da instalação, e só o
+atualizador fixava um número depois. O canal deixou de existir: a instalação descobre a versão pelas
+etiquetas do repositório e grava o número.
 
 ### 4. A etiqueta nasce no CI, de um commit do ramo principal, e nunca se move
 
@@ -208,7 +207,8 @@ agente pequeno do kit de instalação, que roda no servidor de tempos em tempos:
 sem recuperação; um pedido aceito e nunca concluído travou todos os seguintes; a tela anunciou
 por dias uma versão que não estava no ar; o agente falhava em silêncio e o botão sumia.
 
-O segundo produto ainda não tem a atualização pela tela. É item de fundação.
+O segundo produto tem a atualização pela tela, e a exercitou numa VPS entre versões publicadas (lição
+E24). A volta automática disparada pela tela ainda não foi vista. É item de nível L.
 
 ## Depois de publicar
 

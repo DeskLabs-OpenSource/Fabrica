@@ -66,7 +66,11 @@ Cada uma tem uma cerca ou um teste que a cobra. Onde não tem, está dito.
 11. **Sem escape de tipo, sem erro engolido.** — cobra: lint
 12. **Segredo de operador é cifrado em repouso.** — cobra: revisão
 13. **Entrada externa é validada.** — cobra: revisão
-14. **<As convenções do domínio.>**
+14. **Efeito que sai do banco grava a chave antes, e resposta perdida vira `unknown`,** nunca "não
+    aconteceu". — cobra: `<caminho>` <retire se o produto não tem efeito externo>
+15. **Toda ferramenta de agente declara o efeito, e a que não declara não roda.** — cobra: `<caminho>`
+    <retire se o produto não tem agente>
+16. **<As convenções do domínio.>**
 
 ## Antipadrões
 
@@ -77,7 +81,8 @@ não só a regra.
 |---|---|---|
 | | | |
 
-<Parta de `licoes.md` da Fábrica: uma linha para cada lição que se aplica a este produto.>
+<Só o que quem contribui pode repetir neste código. A cobertura das lições da Fábrica mora no desenho da
+fundação, e não se copia para cá.>
 
 ## Situação → skill
 
@@ -88,6 +93,7 @@ não só a regra.
 | Vou instalar numa VPS, ou a instalação falhou | `<produto>-instalar` |
 | Tenho uma instalação rodando e preciso atualizar, fazer backup, diagnosticar | `<produto>-operar` |
 | Vou criar ou alterar <uma peça plugável> | `<produto>-<peça>` |
+| Vou mudar o que o sistema faz sozinho | `<produto>-doutrina`, e antes `docs/autonomia/AUTONOMY.md` |
 
 ## Definição de pronto
 
@@ -106,6 +112,8 @@ Fica com você e com a revisão. É onde moram os defeitos caros.
 - **Se falhar, quem está sendo atendido percebe o quê? E a tela mostra o quê?**
 - **Tem tela?** Se o operador precisa de acesso ao servidor para usar, não está pronto.
 - **O custo é medido e respeita o teto?**
+- **Se o processo morrer no meio, o que acontece?** O que já saiu não sai de novo, e alguém continua.
+- **Mudou efeito, ferramenta, nível ou par?** O arquivo de `docs/autonomia/` mudou junto.
 - **A ação destrutiva pede confirmação nomeando o alvo?**
 - **É código de nicho?**
 - **Quem já instalou precisa fazer alguma coisa?** Se sim, diga na contribuição.

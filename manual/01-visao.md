@@ -108,6 +108,11 @@ precisou ser reposicionado.
 Dois produtos da família compartilham criador, doutrina e fábrica. Não compartilham banco,
 instalação nem dependência: cada um funciona sozinho.
 
+**Dependência, aqui, é a de execução:** nenhum precisa do outro, nem de um serviço da DeskLabs, para
+subir, trabalhar e guardar o que é seu. Biblioteca com versão fixa, que vai junto na instalação, não
+é dependência nesse sentido, e segue o capítulo 03. A conversa entre dois produtos instalados é do
+[capítulo 17](17-interoperabilidade.md).
+
 **Quando uma capacidade merece virar produto, e não módulo.** O critério abaixo vem de um caso
 só, a separação do segundo produto, e deve ser tratado como ponto de partida:
 

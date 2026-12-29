@@ -3,6 +3,8 @@
 - **Estado:** <proposta | aceita | substituída por NNNN>
 - **Data:** <AAAA-MM-DD>
 - **Quem decidiu:** <dono do projeto | construtor da fundação | mantenedores>
+- **Classe da regra:** <comprovada: aponte o erro, medido ou lido no código | identidade: só o dono decide | contrato: com
+  quem, e que versão | experimental: o que a derruba>
 
 ## Contexto
 

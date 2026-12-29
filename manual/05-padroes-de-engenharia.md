@@ -40,7 +40,7 @@ Estas valem em todo produto. O mecanismo muda com a stack; a regra não.
 | 9 | **Teste sem relógio real, porta fixa ou fuso da máquina.** Código de produto recebe o relógio | D1 |
 | 10 | **Sem escape de tipo e sem erro engolido** | prática de base |
 | 11 | **Segredo de operador cifrado em repouso** | H7 |
-| 12 | **Entrada externa validada**: corpo de rota, resposta de provedor, argumento vindo de modelo de IA | prática de base |
+| 12 | **Entrada externa validada**: corpo de rota, resposta de provedor ou de outro produto (capítulo 17), argumento vindo de modelo de IA | prática de base |
 | 13 | **Identificadores em inglês; documentação e tela na língua do público, com tradução** | capítulo 12 |
 
 A regra 2 tem um teste simples: se uma contribuição precisa editar uma lista para registrar uma
@@ -140,10 +140,16 @@ configuração do repositório. O agregador roda sempre, e trata job pulado de f
 Um job que decide, pelo caminho alterado, o que precisa rodar evita gastar fila com o que a
 contribuição não tocou.
 
-Dois jobs que nenhum dos dois produtos tem ainda, e que os defeitos medidos pedem: testes que
-dirigem o navegador nos caminhos de primeira impressão, e o instalador rodando de verdade, com
-contêineres, num ambiente descartável. Sem o primeiro, "tem tela" só se prova à mão. Sem o
-segundo, o caminho que grava, sobe e cria o usuário só roda na máquina de um cliente.
+Dois jobs que os defeitos medidos pediram, e que uma fundação nova já traz: testes que dirigem o
+navegador nos caminhos de primeira impressão, e o instalador rodando de verdade, com contêineres, num
+ambiente descartável. Sem o primeiro, "tem tela" só se prova à mão. Sem o segundo, o caminho que grava,
+sobe e cria o usuário só roda na máquina de um cliente. O segundo produto tem os dois no mesmo job
+(`install`, em `.github/workflows/ci.yml`); o primeiro tem o do navegador.
+
+**Se o produto tem agente que age sozinho,** entram a prova do processo morto no meio de um trabalho e a
+da resposta perdida depois do efeito (capítulos 18 e 19). **Se declara o DeskLabs Protocol,** entra o
+verificador, sobre a cópia que vai na instalação (capítulo 17). O modelo de IA real fica fora do check
+obrigatório.
 
 "Constroem e sobem": no primeiro produto, um processo ficou morto por várias versões porque
 quebrava na partida, com o teste que o vigiava verde. Construir não é subir.
@@ -197,7 +203,8 @@ instalador do primeiro produto chegou a dizer "concluído" com o site fora do ar
 ### Em par, quando há um agente de IA no caminho
 
 O caso de aceite pelo agente vem junto com a medição direta da ferramenta que ele usa, com o
-mesmo texto. Sem o par, não se sabe se o erro é do modelo ou da ferramenta.
+mesmo texto. Sem o par, não se sabe se o erro é do modelo ou da ferramenta (lição T1). A avaliação
+inteira do agente é o [capítulo 19](19-avaliacao-da-autonomia.md).
 
 ## Afirmações
 

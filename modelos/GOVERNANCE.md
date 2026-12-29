@@ -10,12 +10,16 @@ não cabe vira um pedido de decisão com um padrão que vale se ninguém respond
 | Papel | Quem é | Decide |
 |---|---|---|
 | Dono do projeto | <nome> | Visão e posicionamento, licença, parcerias, versão maior, mudança nas regras de produto abaixo, entrada e saída de mantenedores |
-| Mantenedores | Pessoas com permissão de escrita, convidadas pelo dono | Merge pela fila, lançamento de versões, resposta a avisos de segurança, pedidos de decisão técnicos |
+| Mantenedores | Pessoas com permissão de escrita, convidadas pelo dono | Merge pela fila, lançamento de versões que não sejam maiores, resposta a avisos de segurança, pedidos de decisão técnicos |
 | Triagem | Mantenedores e os agentes que operam sob este documento | Classificar, aplicar as regras de produto, pedir mudanças, recusar o que as regras recusam |
 | Contribuidores | Qualquer pessoa | O conteúdo da própria contribuição, e propor mudança em qualquer regra daqui |
 
 Agente de IA que participa da triagem opera sob as mesmas regras de uma pessoa. Agente não
-decide versão maior, licença nem mudança de regra de produto.
+decide versão maior, licença nem mudança de regra de produto. Também não recusa contribuição nem corta
+versão: propõe, citando a regra, e uma pessoa confirma.
+
+Os agentes **do produto,** os que atendem quem o instalou, não seguem este documento: os limites deles
+estão em `docs/autonomia/AUTONOMY.md`, e mudar o que eles nunca fazem sozinhos é do dono.
 
 ## Regras de produto
 
