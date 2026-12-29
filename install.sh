@@ -62,9 +62,7 @@ principal() {
     if [ -d "$casa/.git" ]; then
       # Só avança; nunca descarta mudança local de quem editou a cópia. A conferência é contra a ponta
       # publicada, e não contra o ramo em que a cópia está: avançar num ramo parado não é atualizar.
-      if ! { git -C "$casa" fetch --quiet origin HEAD &&
-             git -C "$casa" merge --ff-only --quiet FETCH_HEAD &&
-             git -C "$casa" merge-base --is-ancestor FETCH_HEAD HEAD; }; then
+      if ! { git -C "$casa" fetch --quiet origin HEAD && git -C "$casa" merge --ff-only --quiet FETCH_HEAD; }; then
         atrasada=1
       fi
     elif [ -e "$casa" ]; then
