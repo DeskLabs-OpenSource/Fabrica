@@ -290,9 +290,9 @@ feliz: foi nele que faltou linha em todos os casos acima.
   pessoa.
 - **Desfazer.** Compensar um efeito é outro efeito, com chave, recibo e, às vezes, aprovação. Nenhum
   produto tem isso como peça geral.
-- **O pacote pronto.** O DeskLabs Autonomy se propõe a implementar estas regras no Postgres do próprio
-  produto, em módulos independentes. É experimental, e o repositório ainda é privado. As regras valem
-  sem ele.
+- **O pacote pronto.** A DeskLabs Autonomy se propõe a implementar estas regras no Postgres do próprio
+  produto. É opcional e experimental, e se adota módulo a módulo, com versão fixa
+  ([decisão 2](../decisoes.md)). As regras valem sem ela.
 
 ## Origem
 

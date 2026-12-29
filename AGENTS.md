@@ -54,7 +54,8 @@ seja uma decisão escrita.
 
 - **Regra nova diz a sua classe:** comprovada, identidade, contrato ou experimental
   ([capítulo 15](manual/15-autonomia-do-produto.md)). A experimental diz o que a confirmaria ou
-  derrubaria.
+  derrubaria. A de identidade é do dono da família: se ele a decidiu, entra em
+  [`decisoes.md`](decisoes.md).
 - **Regra comprovada precisa de erro de origem.** Ele entra em `licoes.md`, com o que aconteceu, a
   regra e como se cobra. Depois o capítulo aponta para a linha. **Nunca se inventa um erro para dar
   origem a uma regra:** sem erro medido ou lido no código, a classe é outra.

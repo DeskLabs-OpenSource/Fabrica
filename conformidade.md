@@ -350,7 +350,7 @@ que compromete. Que efeito compromete está no [capítulo 18](manual/18-confiabi
 
 | Nº | Exigência | Como conferir | Nível | Classe |
 |---|---|---|---|---|
-| 16.1 | O `AUTONOMY.md` tem as cinco decisões do dono e uma linha para cada um dos quinze componentes, e "não se aplica" traz o motivo | Arquivo: quinze linhas, nenhuma vazia | C: quando o produto agir sozinho | identidade |
+| 16.1 | O `AUTONOMY.md` tem as cinco decisões do dono, uma linha para cada um dos quinze componentes e a correspondência das doze palavras com o nome e a tela de cada uma no produto; "não se aplica" traz o motivo | Arquivo: quinze linhas de componente e doze de palavra, nenhuma vazia | C: quando o produto agir sozinho | identidade |
 | 16.2 | Nenhuma execução aberta fica sem próximo passo e sem algo que a acorde | Comando: a consulta que as lista volta vazia, depois de um teste que derruba o processo | C: quando houver trabalho que dura mais que uma resposta | identidade |
 | 16.3 | Cancelado, recusado e falhou são estados distintos; o todo só é sucesso se todos os passos foram; os valores do banco e do código são iguais | Teste de paridade e teste do agregado | C: quando um estado de execução for criado ou mudado | comprovada |
 | 16.4 | Cada capacidade tem nível de autonomia na tela, com quem mudou e quando, e desce num gesto | Execução: descer uma e ver o trabalho em andamento perder a vez | C: quando uma capacidade agir no nível 3 ou acima | experimental |

@@ -51,7 +51,7 @@ De dois produtos reais:
 Regra de entrada: toda regra diz de onde vem. São quatro classes, definidas no
 [capítulo 15](manual/15-autonomia-do-produto.md): **comprovada**, que nasceu de um erro achado num
 produto, medido ou lido no código, e aponta a lição, que diz qual dos dois; **identidade**, que é escolha
-do dono da família; **contrato**, que existe porque dois lados precisam concordar; e **experimental**,
+do dono da família, registrada em [`decisoes.md`](decisoes.md) ou no próprio capítulo; **contrato**, que existe porque dois lados precisam concordar; e **experimental**,
 que é hipótese. Os capítulos 00 a 14 são anteriores às classes: neles, a origem está no erro contado junto
 da regra, na lição ou em "Origem". Onde a solução ainda não rodou em nenhum produto, o texto diz **não
 provado**.
@@ -77,6 +77,7 @@ sentido para o seu projeto, a resposta é "não se aplica", com o motivo.
 | `manual/01` a `manual/19` | Um capítulo por área: o que decidir, as regras, como cobrar, como saber que ficou pronto |
 | [`licoes.md`](licoes.md) | O catálogo de erros achados nos produtos e a regra que cada um gerou |
 | [`conformidade.md`](conformidade.md) | A lista que diz se um produto segue a Fábrica, item por item, com o jeito de conferir |
+| [`decisoes.md`](decisoes.md) | O que o dono da família decidiu e vale para todo produto |
 | [`referencia.md`](referencia.md) | Onde ver cada mecânica funcionando, e o que a referência ainda não cumpre |
 | `modelos/` | Documentos em branco para preencher: visão, desenho da fundação, governança, documento de autoridade, registro de decisão, pedido de decisão, doutrina, estado da fundação. Para produto com agente: autonomia, agente, fluxo, mapa de falhas, avaliações. Para produto que conversa com outro: interoperabilidade e capacidades |
 | `skills/` | As duas skills que conduzem o trabalho: fundar e auditar |
@@ -113,13 +114,15 @@ agentes mantém o repositório (14), como o produto trabalha sozinho na máquina
 
 ## Os repositórios em volta
 
-| Repositório | O que é | Estado |
-|---|---|---|
-| DeskLabs Protocol | O contrato entre dois produtos instalados: um perfil sobre padrões abertos, com verificador | Experimental, repositório ainda privado |
-| DeskLabs Autonomy | Biblioteca pequena com as mecânicas do capítulo 18, no Postgres do próprio produto | Experimental, repositório ainda privado |
+| Repositório | O que é | Endereço | Estado |
+|---|---|---|---|
+| DeskLabs Protocol | O contrato entre dois produtos instalados: um perfil sobre padrões abertos, com verificador | `https://github.com/DeskLabs-OpenSource/Protocol` | Experimental, ainda privado |
+| DeskLabs Autonomy | Biblioteca pequena com as mecânicas do capítulo 18, no Postgres do próprio produto | `https://github.com/DeskLabs-OpenSource/Autonomy` | Experimental, ainda privado |
 
-Nenhum dos dois é requisito. O manual traz o que é preciso para fundar e auditar sem abri-los, e um
-produto pode seguir a Fábrica sem usar nenhum.
+Enquanto um repositório está privado, o endereço dele só abre para quem tem acesso. **Nenhum dos dois é
+requisito.** O manual traz o que é preciso para fundar e auditar sem abri-los. Quem usa a Autonomy adota
+módulo a módulo, com versão fixa, e nenhum produto precisa de servidor central, de outro produto instalado
+nem de repositório privado para funcionar ([decisões 2 e 4](decisoes.md)).
 
 ## O que não tem aqui, de propósito
 
@@ -127,10 +130,9 @@ produto pode seguir a Fábrica sem usar nenhum.
   por fragmentos, instalador, skills embutidas) é o repositório do
   [DeskVoice](https://github.com/DeskLabs-OpenSource/DeskVoice), mapeado em
   [`referencia.md`](referencia.md). Copiar o código para cá criaria uma segunda cópia que
-  envelhece. Quando um terceiro produto mostrar o que é comum de verdade, isso vira um
-  template. **Decisão pendente do dono:** a biblioteca experimental DeskLabs Autonomy testa o que é
-  comum em código antes desse terceiro produto, em repositório próprio. Até ele decidir, esta regra
-  vale como está, e nenhum capítulo exige a biblioteca.
+  envelhece. O terceiro produto real, independente e em uso no próprio domínio, aciona a revisão do
+  que merece virar template, e só se extrai o que ele tiver demonstrado como comum e útil. Demonstrador
+  não conta ([decisão 1](decisoes.md)).
 - **Stack obrigatória.** Cada produto escolhe a sua pelo critério do capítulo 03. O que é fixo é
   o destino: uma VPS, instalada com um comando.
 - **Informação comercial.** Termos de parceria e números de negócio ficam fora do repositório.

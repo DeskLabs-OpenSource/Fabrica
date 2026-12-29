@@ -47,6 +47,9 @@ Níveis: 0 observa, 1 propõe, 2 executa com licença, 3 executa e relata, 4 esc
 
 ## As doze palavras na tela
 
+A tela fala a língua deste domínio. Aqui se diz qual das palavras da família é cada nome. A que não existe
+no produto leva "não se aplica" e o motivo.
+
 | Palavra da família | Nome neste produto | Tela |
 |---|---|---|
 | Agentes | | |

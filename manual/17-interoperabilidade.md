@@ -21,9 +21,9 @@ Cada regra diz a sua classe, com o sentido do [capítulo 15](15-autonomia-do-pro
 "comprovada" quer dizer que **o erro** existiu, medido ou lido no código; se a solução ainda não rodou
 entre dois produtos, está dito.
 
-O **DeskLabs Protocol**, citado adiante, está na versão 0.1.0, é experimental por inteiro, e o
-repositório dele ainda é privado. Nada aqui depende de abri-lo: as formas mínimas estão em "Sem
-acesso ao Protocol".
+O **DeskLabs Protocol**, citado adiante, é experimental por inteiro. O endereço e o estado dele estão no
+[README](../README.md#os-repositórios-em-volta). Nada aqui depende de abri-lo: as formas mínimas, da
+versão 0.1.0, estão em "Sem acesso ao Protocol".
 
 ## Decisões do dono
 
@@ -266,8 +266,8 @@ Um produto pode falar o Protocol sem usar a biblioteca DeskLabs Autonomy, e o co
 
 ### Sem acesso ao Protocol
 
-Enquanto o repositório for privado, quem não o alcança usa estas formas, escreve os próprios testes
-no lugar do verificador e **não declara perfil**. No `INTEROPERABILITY.md`, a linha do Protocol diz
+Quem não alcança o repositório usa estas formas, escreve os próprios testes no lugar do verificador e
+**não declara perfil**. No `INTEROPERABILITY.md`, a linha do Protocol diz
 "formas do capítulo 17, sem verificação". Quando houver acesso, vale o repositório.
 
 | Forma | Campos (`?` é opcional) |
@@ -283,7 +283,7 @@ no lugar do verificador e **não declara perfil**. No `INTEROPERABILITY.md`, a l
 
 `state` e `outcome` têm os valores do [capítulo 15](15-autonomia-do-produto.md), componente 2. Ao sair,
 um estado se traduz: `input_required` diz que **quem pediu** precisa responder. A espera por alguém da
-própria casa sai como `working`, com `approval`, mesmo que por dentro o produto, ou o DeskLabs Autonomy, a
+própria casa sai como `working`, com `approval`, mesmo que por dentro o produto, ou a DeskLabs Autonomy, a
 guarde como `input_required`.
 
 O nome da capacidade é da família, e não do produto. Os da agenda são `appointments.book`,

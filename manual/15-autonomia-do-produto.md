@@ -50,10 +50,9 @@ decisões acima e uma linha para cada componente. Os documentos de autonomia do 
 
 ## O modelo mental comum
 
-*Classe: identidade, proposta e à espera da confirmação do dono da família.* Doze palavras, com o mesmo
-sentido em todo produto da família. Quem aprendeu uma instalação entende a outra. A tela é livre: o
-produto pode chamar "Execuções" de "Ligações" ou "Atendimentos", desde que a documentação diga qual das
-doze é.
+*Classe: identidade ([decisão 3](../decisoes.md)).* Doze palavras, com o mesmo sentido em todo produto da
+família. Quem aprendeu uma instalação entende a outra. A tela fala a língua do domínio: o produto pode
+chamar "Execuções" de "Ligações" ou "Atendimentos", e o `AUTONOMY.md` dele diz qual das doze é cada nome.
 
 | Palavra | O que é | A pergunta que a tela responde |
 |---|---|---|
@@ -517,15 +516,16 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
 - O dono diz, para uma capacidade qualquer, em que nível ela está e como a desce, sem perguntar a
   ninguém.
 - O processo foi derrubado com trabalho em andamento, e o desfecho apareceu sozinho.
-- As doze palavras têm correspondência na tela, ou o motivo de não ter.
+- Cada uma das doze palavras tem, no `AUTONOMY.md`, o nome e a tela dela neste produto, ou o motivo de não
+  ter.
 
 ## O que este capítulo não resolve
 
 - **Os níveis não foram usados em nenhum produto.** O mais perto é o modo assistido e automático
   do primeiro.
-- **Quanto disto vira código comum** é pergunta aberta. O DeskLabs Autonomy, biblioteca opcional que
-  roda no banco do próprio produto, testa a resposta. É experimental, o repositório dela ainda é
-  privado, e seguir este capítulo não depende dela.
+- **Quanto disto vira código comum** só se sabe com o terceiro produto real ([decisão 1](../decisoes.md)).
+  Até lá, a DeskLabs Autonomy é uma biblioteca opcional e experimental, que roda no banco do próprio produto
+  e se adota módulo a módulo, com versão fixa. Seguir este capítulo não depende dela.
 - **Não diz se um trabalho deveria ser autônomo.** Isso é visão (capítulo 01) e doutrina de domínio
   (capítulo 09).
 

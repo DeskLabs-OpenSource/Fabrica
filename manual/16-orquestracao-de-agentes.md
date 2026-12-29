@@ -178,8 +178,8 @@ que aprova tudo é medido: entram casos ruins de propósito, e ele precisa repro
 
 ## O que este capítulo não resolve
 
-- **Se delegar vale o que custa.** Nenhum produto mediu. O demonstrador do DeskLabs Autonomy
-  (repositório ainda privado) foi desenhado para exercitar o mecanismo com provedor simulado. Isso
+- **Se delegar vale o que custa.** Nenhum produto mediu. O demonstrador da DeskLabs Autonomy
+  foi desenhado para exercitar o mecanismo com provedor simulado. Isso
   provaria a mecânica, e não a utilidade.
 - **Agentes de instalações diferentes.** É interoperabilidade (capítulo 17).
 - **Como escrever a instrução.** O capítulo 14 tem a forma que serviu à equipe de manutenção.

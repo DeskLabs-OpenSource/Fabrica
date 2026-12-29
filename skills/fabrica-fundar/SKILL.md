@@ -43,8 +43,10 @@ escrita sem ler o original e três leis ficaram de fora.
 um agente decide, ou uma rotina causa efeito que compromete alguém? A definição está em `conformidade.md`,
 seção 16. Se não, escreva isso no desenho, com o motivo. O capítulo 14 é outro assunto: a equipe que mantém o repositório.
 
-**Os repositórios DeskLabs Protocol e DeskLabs Autonomy são opcionais, experimentais e ainda privados.**
-Se você não tem acesso, não pare e não peça: o capítulo 17 traz as formas mínimas, e o 18, a mecânica.
+**Os repositórios DeskLabs Protocol e DeskLabs Autonomy são opcionais e experimentais.** O endereço e o
+estado estão no `README.md` da Fábrica, em "Os repositórios em volta". Se algum não abrir para você, não
+pare e não peça acesso: o capítulo 17 traz as formas mínimas, e o 18, a mecânica. Se usar a Autonomy, traga
+só o módulo de que precisa, com versão fixa, e escreva um registro de decisão.
 Os caminhos do DeskcommCRM citados nesses capítulos mostram de onde a regra veio, e não é preciso
 cloná-lo.
 
