@@ -87,6 +87,7 @@ if ref:
 # 4. Régua e lições: número único, no grupo certo, com as colunas do formato. Da seção 16 em diante, a
 # régua tem a coluna da classe, que diz se o item impede a publicação.
 CLASSES = {'comprovada', 'identidade', 'contrato', 'experimental'}
+comprovados = set()
 def linhas(f, cabecalho, item, colunas):
     grupo, vistos = None, []
     for n, linha in enumerate(open(f, encoding='utf-8'), 1):
@@ -105,6 +106,8 @@ def linhas(f, cabecalho, item, colunas):
                 falha(f'nível desconhecido: {f}:{n}: {celulas[3][:40]}')
             elif com_classe and celulas[4] not in CLASSES:
                 falha(f'classe desconhecida: {f}:{n}: {celulas[4][:40]}')
+            if com_classe and celulas[-1] == 'comprovada':
+                comprovados.add(m.group(1))
     for numero, vezes in collections.Counter(vistos).items():
         if vezes > 1:
             falha(f'número repetido: {f}: {numero}')
@@ -115,7 +118,9 @@ def linhas(f, cabecalho, item, colunas):
 itens = linhas('conformidade.md', r'## (\d+)\. ', r'\| ((\d+)\.\d+) \|', 4)
 licoes = linhas('licoes.md', r'## ([A-Z])\. ', r'\| (([A-Z])\d+) \|', 5)
 
-# 5. Quem cita uma lição ou um item da régua cita um que existe. P1 e P2 são os produtos.
+# 5. Quem cita uma lição ou um item da régua cita um que existe. P1 e P2 são os produtos. E todo item de
+# classe comprovada tem uma lição que o cita: sem erro de origem, a classe é outra.
+cobrados = set()
 for f in arquivos:
     for n, linha in enumerate(open(f, encoding='utf-8'), 1):
         prosa = re.sub(r'`[^`]*`', '', linha)
@@ -124,8 +129,13 @@ for f in arquivos:
                 falha(f'lição que não existe: {f}:{n}: {x}')
         for bloco in re.findall(r'(?:[Cc]onformidade|\bite(?:m|ns)) (\d+\.\d+(?:(?:, | e | a )\d+\.\d+)*)', prosa):
             for x in re.findall(r'\d+\.\d+', bloco):
+                if f == 'licoes.md':
+                    cobrados.add(x)
                 if x not in itens:
                     falha(f'item que não existe: {f}:{n}: {x}')
+
+for x in sorted(comprovados - cobrados):
+    falha(f'item comprovado sem lição de origem: {x}')
 
 # 6. Todo capítulo está na tabela do README e tem seção na régua. O 00 é o próprio método.
 leiame, regua = (open(f, encoding='utf-8').read() for f in ('README.md', 'conformidade.md'))

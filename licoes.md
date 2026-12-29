@@ -123,7 +123,7 @@ também entra na lista "o que o CI não vê" do produto.
 | H2 | Trabalho válido ficou só no disco, em dezenas de pastas | Ao fim de cada sessão, o trabalho é publicado como rascunho | Doutrina | — |
 | H3 | Um agente quebrou um conserto de propósito, para provar o teste, e publicou a versão quebrada | Prova por sabotagem só em cópia descartável. Depois de restaurar, confere-se a presença do conserto | Doutrina | — |
 | H4 | Um número errado foi herdado por vários verificadores, porque todos receberam a conclusão junto com a tarefa | O verificador mede sozinho, sem receber a conclusão. Sempre há um papel instruído a contradizer | Doutrina; fase 7 do método | — |
-| H5 | Uma rotina agendada rodou por semanas sem acesso ao que precisava, e não entregou nada | Automação agendada confere o acesso antes e avisa quando entrega zero | Revisão | — |
+| H5 | Uma rotina agendada rodou por semanas sem acesso ao que precisava, e não entregou nada | Automação agendada confere o acesso antes e avisa quando entrega zero | Revisão; conformidade 16.7 | — |
 | H6 | Dois grupos de agentes mesclavam sem regra comum | Um único dono do merge, ou a regra imposta pela proteção do ramo | Proteção do ramo | `GOVERNANCE.md` |
 | H7 | Segredo e dado pessoal foram parar no repositório público | Varredura de segredo no CI e antes do commit, desde o primeiro commit. Dados de teste são inventados | Job de CI; hook | `AGENTS.md`, antipadrão 10 |
 | H8 | Quem implementa também verificava | Quem implementa não é quem verifica. Vale para pessoa e para agente | Governança | `GOVERNANCE.md` |
@@ -156,7 +156,7 @@ Lições da própria fundação do P2. As que não citam teste nem item da régu
 |---|---|---|---|---|
 | K1 | O repositório foi publicado antes da primeira instalação real. O defeito que ela achou ficou no ar até ser corrigido | A publicação vem depois da instalação real e do uso pelo dono | Método, fases 8 a 10 | — |
 | K2 | A revisão de segurança entrou em três rodadas seguidas no mesmo ponto, cada remendo criando o achado seguinte | No segundo achado sobre a mesma peça, pare de remendar: decida o princípio e escreva um registro de decisão | Método, fase 5 | `docs/decisions/0007-endereco-de-operadora-compartilhado.md` |
-| K3 | Um teste passava com e sem a proteção que devia provar, porque entregava o script por arquivo e o uso real é por cano | O teste imita o uso real. Sabotagem que não derruba o teste revela um teste fraco | Revisão | `install/test/10-get.sh` |
+| K3 | Um teste passava com e sem a proteção que devia provar, porque entregava o script por arquivo e o uso real é por cano | O teste imita o uso real. Sabotagem que não derruba o teste revela um teste fraco | Revisão; conformidade 20.3 | `install/test/10-get.sh` |
 | K4 | Agentes de construção foram interrompidos no meio | Territórios de arquivos que não se sobrepõem; só o orquestrador faz commit; cada agente relê a própria diferença | Método, fase 5 | — |
 | K5 | A tabela "erros que esta fundação fecha" afirmava cobertura de CI que não existia | Cada linha da tabela aponta para o job, o teste ou a cerca. Sem caminho, a linha diz "ainda não cobrado" | Revisão fria | `docs/specs/2026-11-10-fundacao-design.md` |
 | K6 | Um levantamento não leu o corpo de uma doutrina, e três leis ficaram de fora do produto sem ninguém decidir | Todo levantamento declara o que não leu. O que entra por herança é lido inteiro antes | Método, fase 2 | — |
@@ -226,7 +226,7 @@ Erros do P1 que os capítulos 04, 06 e 08 narram.
 | M4 | A marca de quem revende era gravada na construção, e aparecia errada na instalação dele | Marca é lida em tempo de execução | Teste | — |
 | M5 | O segundo fator era forçado ao administrador, e toda instalação nova recebia um bloqueio de tela cheia que ninguém anunciou | Segurança opcional nasce desligada e se liga pela tela | Revisão | — |
 | M6 | Rotas que comparavam o nível do papel à mão pulavam a conferência do segundo fator | Uma função só decide o papel | Verificação que reprova a comparação direta | `apps/panel/src/server/context.ts` |
-| M7 | Uma opção de segurança era gravada e nunca lida | Controle que aparece na tela tem teste de efeito | Teste | — |
+| M7 | Uma opção de segurança era gravada e nunca lida | Controle que aparece na tela tem teste de efeito | Teste; conformidade 16.6 | — |
 | M8 | A documentação dizia um formato de chave e o código gerava outro | Um formato só, conferido por teste | Teste | — |
 | M9 | Um papel de suporte "só leitura" conseguia escrever, porque as rotas conferiam o papel e não o escopo | O poder de instalação tem escopo, conferido em toda rota de escrita | Verificação | — |
 | M10 | Telas existiam e não tinham porta no menu | A lista de telas vem do disco, e um teste a amarra ao menu | Teste | — (a referência não tem) |
@@ -317,7 +317,7 @@ capítulo".
 | S7 | P1: um trabalho mais longo que a reserva, e saudável, era dado por morto. Duas execuções responderam à mesma pessoa | A reserva tem token e batida, a batida tem teto, e toda escrita final confere o token | Conformidade 19.6 | — |
 | S8 | P1: um arquivo derrubava o processo antes de o erro ser devolvido, e só erro devolvido somava tentativa. O evento voltava com o contador em zero e derrubou o processo centenas de vezes | A tentativa conta na reserva ou no recolhimento, e não só na falha educada. Quem reserva confere o máximo | Conformidade 19.7 | — |
 | S9 | P1: a tarefa que só esperava (a janela, a conexão, o saldo) gastava as tentativas esperando | Adiar é um desfecho próprio: marca a hora e não gasta tentativa | Conformidade 19.7 | — |
-| S10 | P1: a nova tentativa vinha sem espera, e um limite passageiro do provedor matou uma leva de tarefas em segundos. P2: a tarefa que esgota as tentativas fica marcada na fila, os passos seguintes não acontecem, e quase nenhuma abre pendência (achado de leitura) | Recuo crescente entre tentativas. A falha definitiva e a pendência visível são gravadas na mesma transação | Conformidade 19.8 | — |
+| S10 | P1: a nova tentativa vinha sem espera, e um limite passageiro do provedor matou uma leva de tarefas em segundos. P2: a tarefa que esgota as tentativas fica marcada na fila, os passos seguintes não acontecem, e quase nenhuma abre pendência (achado de leitura) | Recuo crescente entre tentativas. A falha definitiva e a pendência visível são gravadas na mesma transação | Conformidade 19.7 e 19.8 | — |
 | S11 | P2: o fim da ligação era gravado numa transação e as tarefas seguintes em outras. Uma falha entre elas deixa a ligação encerrada sem resumo nem revisão, e nada a procura. Os outros encerramentos do produto fazem tudo junto. Achado de leitura | O estado final, o evento e o próximo passo entram na mesma transação | Conformidade 19.9 | `apps/voice/src/ivr-session.ts` (o encerramento que faz junto) |
 | S12 | P1: o recibo guardava "falhou" como resposta final de um envio que podia ter saído, e a mesma chave repetia essa resposta pela validade inteira. Achado de leitura | O recibo guarda o efeito. `unknown` pode mudar para `applied` ou `not_applied`; os outros não mudam | Conformidade 19.4 | — |
 

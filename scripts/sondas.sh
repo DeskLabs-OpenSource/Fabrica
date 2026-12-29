@@ -39,6 +39,7 @@ sonda 'nível desconhecido' 'echo "| 20.99 | a | b | Z | contrato |" >> conformi
 sonda 'classe desconhecida' 'echo "| 20.99 | a | b | C: x | medida |" >> conformidade.md'
 sonda 'lição que não existe' 'echo "(lição A99)" >> README.md'
 sonda 'item que não existe' 'echo "(conformidade 1.1 e 9.99)" >> README.md'
+sonda 'item comprovado sem lição de origem: 20.4' 'sed "s/Conformidade 20\.4/Revisão/" licoes.md > l; mv l licoes.md'
 sonda 'capítulo fora da tabela do README' 'echo "# x" > manual/98-x.md'
 sonda 'capítulo sem seção na régua' 'echo "# x" > manual/98-x.md; echo "| 98 | x | x |" >> README.md'
 sonda 'caminho que não existe' 'echo "\`modelos/NADA.md\`" >> README.md'

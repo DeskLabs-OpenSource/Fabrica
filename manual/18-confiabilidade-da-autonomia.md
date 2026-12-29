@@ -219,7 +219,8 @@ possível, uma varredura procura o par que falta. *Classe: comprovada.*
 - O que não se retoma é dito. Uma conversa por voz interrompida não volta: ela fecha com motivo, e
   a continuação é outra execução.
 
-*Classe: experimental no conjunto. No primeiro produto, a retomada por passo existe num caso só; a
+*Classe: experimental no conjunto, salvo a reconciliação: dar próximo passo e lugar na tela ao que ficou em
+`unknown` é identidade (Sistema vivo, 3, 4 e 8). No primeiro produto, a retomada por passo existe num caso só; a
 regra geral dele é refazer ou dar por feito.*
 
 ### 12. A aprovação amarra a ação exata
@@ -261,7 +262,8 @@ O gasto registrado chega tarde: duas chamadas simultâneas leem o mesmo saldo e 
 Classifique cada efeito externo pelo piso, em
 [`modelos/FAILURE-MODES.md`](../modelos/FAILURE-MODES.md). Para o que compromete, preencha a tabela: o que pode dar errado, como se percebe,
 que `outcome` fica gravado, quem resolve e que teste prova. O mapa vale mais que o desenho do caminho
-feliz: foi nele que faltou linha em todos os casos acima.
+feliz: foi nele que faltou linha em todos os casos acima. *Classe: comprovada para ter a linha (lição S1); os
+tipos do piso são experimentais.*
 
 ## Como provar
 
