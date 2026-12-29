@@ -136,7 +136,8 @@ tarde encontra código que já a viola, e vira uma lista de exceções.
 
 **Primeiro, a fatia vertical:** uma demanda só, da entrada ao desfecho registrado, com o mínimo de cada
 peça que ela atravessa e em modo simulado. Tem portão próprio: um comando a roda sem credencial, e ela
-chega ao fim mesmo com o processo morto no meio. O resto da construção vem depois dela.
+chega ao fim mesmo com o processo morto no meio. Se a demanda pede aprovação ou gasta, a licença e o teto
+fazem parte da fatia. O resto da construção vem depois dela.
 
 **Construção em paralelo, com vários agentes.** O que funcionou:
 

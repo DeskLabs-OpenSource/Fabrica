@@ -18,7 +18,10 @@ curl -fsSL https://raw.githubusercontent.com/DeskLabs-OpenSource/Fabrica/main/in
 ```
 
 Rode o mesmo comando para atualizar antes de começar uma fundação nova: o manual muda a cada
-fundação concluída.
+fundação concluída. Leia o fim da saída. `ATUALIZADA:` traz a versão. Se saiu `VERSÃO ANTIGA:`, diga isso ao
+dono e tente de novo antes de seguir. O commit que vai no `ESTADO.md` é o de
+`git -C "${FABRICA_HOME:-$HOME/.desklabs/fabrica}" rev-parse HEAD`. Se a atualização mudou a versão, releia
+este arquivo a partir da cópia: a sessão carregou o texto anterior.
 
 **Leia por fase, e não tudo de uma vez.** Antes de responder qualquer coisa de conteúdo:
 `manual/00-o-metodo.md`, inteiro, e "Como usar" em `conformidade.md`. O resto, na fase indicada:
@@ -29,7 +32,7 @@ fundação concluída.
 | 2 | 03, 09 e `licoes.md` inteiro. Não refaça esse levantamento |
 | 3 | 15 inteiro; 04, 07, 08, 10, 12, 16, 17, 18 e 19: só as seções "Decisões do dono" e "Decisões a registrar" |
 | 4 | 18 inteiro; 16 inteiro se há mais de um agente ou passagem, senão as regras 1 a 3; 17 inteiro se há par previsto, senão as regras 1 e 2 |
-| 5, fatia vertical | 05 e 07 |
+| 5, fatia vertical | 05 e 07; 18, "Os registros mínimos" e "Como provar", de novo; 19, os cenários AV-01, AV-04, AV-05, AV-07, AV-12 e AV-14 a AV-17 |
 | 5, o resto | 04, 06, 08, 10, 11 e 12, cada um antes da parte dele |
 | 6 | 19 |
 | 8 | 11, de novo |
@@ -219,9 +222,11 @@ aprovado.
 ### 4. Contratos
 
 `docs/fundacao/contratos.md`: tabelas, interfaces, eventos, rotas e variáveis entre as peças. Se o
-produto age sozinho, também: os estados da execução com as transições permitidas, os três desfechos
-do efeito (`applied`, `not_applied`, `unknown`), a chave de cada operação e o que a aprovação guarda.
-Os valores são os do capítulo 15, componente 2. Não invente outros.
+produto age sozinho, também: que fato inicia cada execução e que chave impede duas, os estados com as
+transições permitidas, os três desfechos do efeito (`applied`, `not_applied`, `unknown`), a operação e a
+chave de cada efeito, o que a aprovação guarda, a unidade e o alcance de cada teto. Os estados e as
+transições são os do capítulo 15, componente 2. Os registros são os do capítulo 18, "Os registros mínimos".
+Não invente outros: o que faltar vira registro de decisão e volta na devolução.
 
 Escreva os documentos de autonomia marcados com a fase 4 na tabela acima.
 
@@ -255,11 +260,14 @@ Na ordem:
 
 **Os passos 1 a 3 são a fatia vertical:** uma demanda só, da entrada ao desfecho registrado, com o mínimo
 de cada peça que ela atravessa. Ficam fora o painel, o design system, o instalador, o segundo agente e o
-par. É também onde se para com padrão provisório.
+par. É também onde se para com padrão provisório. Sem painel, a aprovação entra por um comando, que mostra o
+conteúdo inteiro e grava a decisão no banco, como a tela fará depois.
 
 **Portão da fatia vertical:** um comando a roda sem credencial, com a saída lida. Ela termina no desfecho
 certo também com o processo morto no meio e, se há efeito que compromete, com a resposta perdida depois
-dele: um efeito, e não dois.
+dele: um efeito, e não dois. O substituto do provedor roda fora do processo que se mata, e é nele que se
+conta. Se o caminho pede aprovação, sem ela nada sai, e o processo morto durante a espera retoma quando a
+decisão chega. Se gasta, para no teto, antes do efeito. O mesmo gatilho entregue duas vezes dá uma execução.
 
 Se construir em paralelo: territórios de arquivos que não se sobrepõem, só você faz commit, e
 quem implementa não verifica.

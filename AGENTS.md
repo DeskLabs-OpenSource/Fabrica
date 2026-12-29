@@ -24,7 +24,9 @@ O essencial, se você não puder carregar a skill:
 1. Peça ao dono só o que nenhuma pesquisa responde: o problema, o parceiro, a casa.
 2. Nos levantamentos, leia [`licoes.md`](licoes.md) inteiro e faça os que faltam.
 3. Apresente ao dono as decisões que dependem de evidência, e escreva o desenho.
-4. Escreva os contratos, e construa com a fábrica dentro desde o primeiro commit.
+4. Escreva os contratos, e construa com a fábrica dentro desde o primeiro commit. Se o produto age
+   sozinho, leia antes os capítulos 15 e 18 inteiros: estados, registros, aprovação, orçamento e retomada
+   estão lá, e não se inventam. A primeira coisa construída é a fatia vertical (capítulo 00, fase 5).
 5. Rode o sistema montado; peça uma revisão fria; instale numa VPS; peça ao dono para usar.
 6. Publique, e devolva as lições a este repositório.
 

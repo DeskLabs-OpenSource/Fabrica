@@ -16,6 +16,9 @@ A Fábrica está em `${FABRICA_HOME:-$HOME/.desklabs/fabrica}`. Atualize-a antes
 curl -fsSL https://raw.githubusercontent.com/DeskLabs-OpenSource/Fabrica/main/install.sh | bash
 ```
 
+O fim da saída diz a versão. Com `VERSÃO ANTIGA:`, a régua pode estar atrasada: tente de novo, ou diga isso
+no topo do relatório. Se a versão mudou, releia este arquivo a partir da cópia.
+
 Leia `conformidade.md` inteiro e `licoes.md` inteiro. Leia o capítulo do manual de cada seção
 antes de julgar os itens dela.
 
@@ -52,7 +55,8 @@ Regras da medição:
   rode a mesma busca contra um caso que você sabe que existe.
 
 Escreva o resultado em `docs/fundacao/conformidade-<AAAA-MM-DD>.md` no repositório auditado: uma
-tabela por seção, e no topo a contagem de cada resultado e o identificador do commit medido. Se o repositório é público, falha de segurança aberta entra só como
+tabela por seção, e no topo a contagem de cada resultado, o identificador do commit medido e o da Fábrica
+(`git -C "${FABRICA_HOME:-$HOME/.desklabs/fabrica}" rev-parse HEAD`). Se o repositório é público, falha de segurança aberta entra só como
 "não conforme, relato no canal privado", e o detalhe vai por esse canal.
 
 ## Convergir

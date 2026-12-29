@@ -191,6 +191,21 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
 | Encerrada por regra: aprovação vencida, recusas esgotadas, teto atingido | `canceled` | O que já saiu | Sim: ninguém decidiu isto |
 | Tentativas esgotadas, prazo da execução vencido ou erro sem conserto | `failed` | O que já saiu | Sim, na mesma transação |
 
+- **As transições permitidas.** O que não está na tabela é recusado pelo banco. *Classe: experimental: a
+  lista vem da biblioteca Autonomy, e cai se um produto real precisar de outra.*
+
+| De | Para | Quando |
+|---|---|---|
+| (nasce) | `submitted` | O gatilho vira demanda |
+| `submitted` | `working` | Um executor reserva, e a tentativa conta |
+| `working` | `submitted` | Falhou com conserto (com recuo), adiou, ou a reserva venceu |
+| `working` | `input_required` | Espera uma aprovação, uma pessoa ou a próxima consulta de um efeito em `unknown`. A hora de acordar é o prazo da espera |
+| `input_required` | `working` | Chegou o que se esperava, ou o prazo venceu. Quem retoma lê a decisão e o relógio no banco, e só então age ou encerra |
+| `submitted`, `working` | `rejected` | Recusada antes de qualquer efeito |
+| `working` | `completed` | Todos os passos fecharam, e nenhum efeito está em `unknown` |
+| qualquer aberto | `canceled` | Uma pessoa cancelou, ou uma regra encerrou. Quem está em `working` para no próximo passo, e é ele que grava o fim |
+| qualquer aberto | `failed` | Tentativas esgotadas, prazo da execução vencido ou erro sem conserto |
+
 - **Invariantes.** Terminal não muda. Cancelado, recusado e falhou são estados diferentes, com
   motivo próprio (lição Q5). O todo só é sucesso se todos os passos foram; adiado não é sucesso
   (lição Q6). *Classe: comprovada.*
@@ -257,8 +272,10 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
 - **Quando se aplica.** Sempre que o produto inicia trabalho sem um clique.
 - **Decisões obrigatórias.** Que fatos acordam cada agente; que rotinas existem, com fuso; o que
   fazer com a batida perdida; o que a suspensão da organização para.
-- **Contratos.** Gatilho por fato: tipo do evento e quem o emitiu. Rotina: agenda, fuso, última
-  execução com sucesso, próxima.
+- **Contratos.** O gatilho cria a execução na transação em que o fato é gravado, com a **chave da
+  demanda** tirada da identidade do fato: a origem e o id do evento, ou o nome da rotina e a hora marcada
+  da batida. O mesmo fato duas vezes devolve a execução que já existe. *Classe: contrato.* Gatilho por
+  fato: tipo do evento e quem o emitiu. Rotina: agenda, fuso, última execução com sucesso, próxima.
 - **Invariantes.** Fila acorda por notificação, e não por consulta em laço (lições A5 e F4). A
   rotina confere o acesso antes, e avisa quando entrega zero (lição H5). Batidas perdidas viram
   uma só. Um gatilho não reage ao próprio efeito. *Classe: as duas primeiras, comprovadas; as

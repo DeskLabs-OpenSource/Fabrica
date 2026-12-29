@@ -87,11 +87,11 @@ anota o que falta, e não é completa: antes de trazer uma peça, meça-a pelo i
 
 | Peça | Caminho na referência | O que falta |
 |---|---|---|
-| Vaga reservada antes do efeito, por ferramenta | `packages/tools/src/run-tool.ts` | — |
+| Vaga reservada antes do efeito, por ferramenta | `packages/tools/src/run-tool.ts` | A conta mora na memória do processo e vale para um processo só. Para dinheiro, a reserva é no banco (item 19.11) |
 | Os três resultados de uma ferramenta | `packages/tools/src/types.ts` | — |
 | Passagem entre agentes | `packages/tools/src/handoff.ts` | Reconhecer a volta sem fato novo |
-| Fila | `packages/core/src/queue.ts`, `apps/routines/src/runner.ts` | Reserva com token, prazo e batida (lição S6) |
-| Fechamento do que ficou aberto depois de uma queda | `apps/voice/src/reconcile.ts` | — |
+| Fila, com tentativa contada na reserva e recuo crescente | `packages/core/src/queue.ts`, `apps/routines/src/runner.ts` | Reserva com token, prazo e batida (lição S6); pendência junto da falha definitiva (lição S10) |
+| Fechamento do que ficou aberto depois de uma queda | `apps/voice/src/reconcile.ts` | Roda na partida, e supõe um processo só; não retoma, porque uma ligação não volta |
 | Memória entre ligações, com prazo | `packages/core/src/caller-memory.ts` | — |
 | Testes do agente, com resumo da configuração | `apps/voice/src/agent-test.ts` | Versão da definição (lição Q4) |
 | Conector com outro produto da família | `packages/tools/src/connectors/deskcomm-agenda.ts`, `docs/decisions/0022-conector-com-o-deskcomm-pelo-mcp.md` | A ligação real, com as duas instalações (lição R3) |

@@ -43,8 +43,10 @@ Na dúvida entre dois tipos, vale o de baixo.
 
 É o resumo das regras. Cada passo existe porque o processo pode morrer entre ele e o seguinte.
 
-1. **Procurar o recibo** pela chave. Achou: devolve o que está lá, e termina. Achou a intenção sem
-   recibo: outro está fazendo agora, ou é `unknown`.
+1. **Procurar o efeito** pela operação, que é a execução mais o nome do passo. É assim que a retomada acha a
+   chave que gravou antes de cair. Achou o recibo: devolve o que está lá, e termina. Achou a intenção sem
+   recibo: se a tentativa que a gravou ainda está no prazo da chamada, outro está fazendo, e se espera. Se o
+   prazo venceu, é `unknown`: segue pela regra 2, com a chave que está gravada.
 2. **Conferir** permissão, teto e aprovação.
 3. **Gravar a intenção, numa transação:** chave, alvo, resumo do corpo, vaga de orçamento reservada,
    aprovação consumida, se ainda não foi num passo anterior. Confirmar.
@@ -58,6 +60,23 @@ Na dúvida entre dois tipos, vale o de baixo.
 | 3 e 5 | Pode ter saído: quem retoma não distingue | Trata como `unknown` |
 | 5 e 6 | Pode ter saído | Trata como `unknown` |
 | depois do 6 | Tudo | Segue do próximo passo |
+
+### Os registros mínimos
+
+*Classe: experimental, como lista: é o menor conjunto que cobre as treze regras, e nenhum produto a seguiu
+ainda. Os nomes de estado e de desfecho são contrato.* Todo registro leva a organização (capítulo 07). Os
+nomes de tabela são livres.
+
+| Registro | O que guarda | O que o banco recusa |
+|---|---|---|
+| **Execução** | Objetivo, agente e versão, `state`, `outcome`, próximo passo e hora de acordar, tentativas e máximo, token e prazo da reserva, até quando a batida renova, prazo da execução, pedido de cancelamento, chave da demanda, `correlation_id`, `causation_id` | Duas com a mesma chave da demanda; aberta sem hora de acordar; em `working` sem reserva; sair de terminal; `completed` com `outcome` em `unknown` |
+| **Passo** | Execução, nome do passo, resultado | O mesmo passo gravado duas vezes |
+| **Efeito** | Operação (execução e passo), chave, alvo, corpo e resumo dele, `expires_at`, `outcome` (nasce `unknown`), prazo da tentativa em curso, recibo, como se soube | Dois efeitos para a mesma operação; mudar o que já é `applied` |
+| **Aprovação** | Ação, conteúdo inteiro e resumo dele, quem pediu, prazo, `state`, quem decidiu, quando e por quê, `consumed_at` | Mudar o conteúdo; decidir duas vezes; consumir a que não está `approved`, ou a já consumida |
+| **Orçamento** | Unidade, alcance (a execução, ou a janela somada), limite, reservado, gasto | Reservar acima do limite |
+| **Reserva de orçamento** | Orçamento, operação, valor, estado: reservada, acertada com o custo real, devolvida | Duas para a mesma operação no mesmo orçamento |
+| **Pendência** | Execução, motivo, dono, prazo, o que a pessoa resolveu | — |
+| **Evento** | O fato, a hora, o agente e a versão, `correlation_id`, `causation_id` | Alterar e apagar, para o papel da aplicação |
 
 ## As regras
 
@@ -234,6 +253,10 @@ regra geral dele é refazer ou dar por feito.*
 - **Uso único.** `consumed_at` é gravado antes do efeito, de forma durável: na transação da intenção, ou
   num passo anterior da mesma execução, que a retomada lê. O perfil `approvals` do Protocol pede a
   primeira forma.
+- **A licença é da operação, e não da tentativa.** Repetir o incerto com a mesma chave não pede outra: é a
+  mesma ação. Chave nova, depois de `not_applied` provado, pede licença nova.
+- **Enquanto espera, a execução fica em `input_required`,** sem reserva e sem gastar tentativa, e acorda na
+  decisão ou no prazo. Processo parado à espera de uma pessoa cai junto com a primeira queda.
 - **Sem resposta é não.** O operador só pode escolher outro padrão em aprovação interna de efeito
   reversível, e nunca no perfil `approvals`.
 - **Quem decide tem papel para isso,** e a decisão guarda quem, quando e o motivo da recusa.
@@ -247,6 +270,8 @@ O gasto registrado chega tarde: duas chamadas simultâneas leem o mesmo saldo e 
 
 - **Reservar** o pior caso antes do efeito, numa operação atômica; **acertar** com o custo real
   depois.
+- **A reserva é da operação.** A repetição com a mesma chave usa a que já existe. Efeito em `unknown` mantém a
+  dele, que conta no teto até a prova.
 - **Na dúvida, gastou.** Só devolve a vaga quem prova que recusou antes de qualquer efeito.
 - **Preço desconhecido** fica marcado como desconhecido, e não como zero.
 - **Dois tetos,** por execução e somado (lição K15), e a fatia do filho sai do pai (capítulo 16).
@@ -254,8 +279,9 @@ O gasto registrado chega tarde: duas chamadas simultâneas leem o mesmo saldo e 
 - **O que protege não para por orçamento:** o aviso a uma pessoa e o encerramento educado têm lugar
   garantido.
 
-*Classe: contrato. O segundo produto reserva a vaga de cada ferramenta assim, em
-`packages/tools/src/run-tool.ts`.*
+*Classe: contrato. O segundo produto reserva assim a vaga de cada ferramenta, em
+`packages/tools/src/run-tool.ts`, com a conta na memória do processo: serve a um processo só, e não a
+dinheiro.*
 
 ## O mapa de falhas
 
@@ -271,6 +297,8 @@ tipos do piso são experimentais.*
   aplicar e sem responder, e respondendo fora da forma. Sem o segundo, o teste não vê o defeito mais
   caro. É a lição K32: o substituto cumpre também o comportamento.
 - **O processo é morto, e não encerrado.** Encerrar com educação exercita outro caminho.
+- **O substituto vive fora do processo que se mata,** e grava o que aplicou num arquivo ou noutro processo.
+  Se ele cai junto, a prova não distingue um efeito de nenhum.
 - **Conta-se no mundo de fora.** A pergunta é quantos compromissos existem, e não o que o banco diz.
 - **Banco real.** Reserva, exclusão e transação não se provam com substituto do banco.
 - **Relógio injetado** para prazo e recuo (lição D1).
