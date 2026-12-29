@@ -24,7 +24,17 @@ sessão nova e diga o que quer:
 | "Usa a Fábrica para fundar um produto: *a sua ideia*" | A skill `fabrica-fundar` conduz as dez fases, começando por três perguntas a você |
 | "Audita este projeto pela Fábrica" | A skill `fabrica-auditar` mede o repositório contra a lista de conformidade e, se você pedir, o faz convergir |
 
-Rodar o comando de novo atualiza. Para desfazer: `bash ~/.desklabs/fabrica/install.sh --remover`.
+Rodar o comando de novo atualiza. A saída termina em `ATUALIZADA:`, com a versão. Se terminar em
+`VERSÃO ANTIGA:`, a cópia não avançou, por falta de rede ou por mudança local, e o comando sai com erro.
+Para conferir que versão o assistente lê, compare as duas linhas (troque `.claude` por `.agents` ou
+`.gemini/config`, conforme o assistente):
+
+```bash
+git -C ~/.claude/skills/fabrica-fundar/ rev-parse HEAD
+git ls-remote https://github.com/DeskLabs-OpenSource/Fabrica.git refs/heads/main
+```
+
+Para desfazer: `bash ~/.desklabs/fabrica/install.sh --remover`.
 
 Ou, sem instalar: clone este repositório, abra o assistente dentro dele e peça para seguir o
 [`AGENTS.md`](AGENTS.md).
