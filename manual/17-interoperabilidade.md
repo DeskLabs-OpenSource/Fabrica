@@ -12,7 +12,8 @@ agenda do DeskcommCRM durante a ligação. Cada lado tem os seus testes. O que j
 
 - **três leituras,** contra um CRM real, em 24/11/2026, antes de o conector entrar;
 - **marcar e remarcar,** em 29/12/2026, numa bancada: o código dos dois em processos separados, por HTTP,
-  com telefonia simulada e com os consertos ainda em revisão.
+  com telefonia simulada. Cobriu resposta perdida, repetição, chamadas ao mesmo tempo e queda no meio. Os
+  consertos saíram no DeskVoice 0.77.0 e no DeskcommCRM 1.181.0.
 
 **Uma ligação real, com as duas instalações reais, nunca foi exercitada.** Os erros contados aqui foram
 achados lendo e testando os dois códigos.
@@ -131,8 +132,8 @@ para o resto.
 
 ### 6. Entre dois produtos, o incerto tem três cuidados a mais
 
-*Classe:* comprovada (lições S2, S3 e S4); os nomes dos campos são contrato. Os consertos estavam
-em revisão em 29/12/2026.
+*Classe:* comprovada (lições S2, S3 e S4); os nomes dos campos são contrato. Os consertos
+estão publicados desde 30/12/2026.
 
 A chave gravada antes do efeito, o recibo antes de qualquer pré-condição, "aceito não é feito" e o
 prazo de quem chama estão no [capítulo 18](18-confiabilidade-da-autonomia.md), regras 2 a 6. Valem

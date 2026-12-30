@@ -239,7 +239,7 @@ fica marcada na fila, o que viria depois dela não acontece, e quase nenhuma abr
 S10).
 
 A falha definitiva e a pendência visível são gravadas juntas. Não existe tarefa morta sem linha na
-tela. Avisos iguais se juntam num só, com contagem, para o alarme não virar ruído (lição O14), e a
+tela. Uma pendência resolve o caso que a abriu, e não esconde outro da mesma conversa (lição S21). Avisos iguais se juntam num só, com contagem, para o alarme não virar ruído (lição O14), e a
 pendência oferece refazer, que cria tentativa nova com o histórico da antiga. *Classe: comprovada; o
 botão de refazer é experimental.*
 
