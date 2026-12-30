@@ -327,8 +327,8 @@ capítulo".
 | S15 | Fundação de ensaio: um processo congelado no meio da transação segurou a linha. A reserva venceu, e nenhum outro conseguiu recolhê-la | A transação tem prazo no banco, menor que o da reserva | Conformidade 19.6 | — |
 | S16 | Fundação de ensaio: qualquer membro resolvia pendência de quem aprova, e o texto a aprovar ia à tela com caracteres que invertem a leitura. Achado de leitura | O papel é conferido no comando que grava a decisão. O caractere que não aparece é mostrado pelo código dele | Conformidade 19.10 | — |
 | S17 | Fundação de ensaio: a publicação foi desligada depois de uma tentativa que não saiu. Na retomada, a repetição não releu o interruptor, e o vídeo foi publicado | A capacidade é conferida em toda tentativa, e não só na primeira. Desligada, só se consulta | Conformidade 19.10 | — |
-| S18 | Fundação de ensaio: a consulta começou antes do vencimento do pedido e respondeu depois. A ausência, já velha, virou prova, e o registro dizia "não saiu" de um vídeo publicado | A consulta que prova a ausência começa depois de vencido o `expires_at` | Conformidade 18.4 | — |
-| S19 | Fundação de ensaio: a narração chegou, o disco estava cheio, e a falha local foi lida como falta de resposta. A mesma narração foi paga três vezes | Falha depois da resposta não é falta de resposta. Guarda-se o que chegou, e não se paga de novo | Conformidade 19.12 | — |
+| S18 | Fundação de ensaio: a consulta começou antes do vencimento do pedido e respondeu depois. A ausência, já velha, virou prova, e o registro dizia "não saiu" de um vídeo publicado | A consulta que prova a ausência começa depois de vencido o `expires_at` | Conformidade 18.4 e 19.2 | — |
+| S19 | Fundação de ensaio: a narração chegou, o disco estava cheio, e a falha local foi lida como falta de resposta. A mesma narração foi paga três vezes | Falha depois da resposta não é falta de resposta. Guarda-se o que chegou, e não se paga de novo | Conformidade 19.11 | — |
 
 ## T. Avaliação da autonomia
 

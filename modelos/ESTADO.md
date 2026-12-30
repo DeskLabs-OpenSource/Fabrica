@@ -5,7 +5,7 @@
 
 | Fase | Estado do portão | Artefato que o fecha |
 |---|---|---|
-| 1. Entradas do dono | <fechado / aberto / fechado sobre provisório: D1, D2 / verde, não revisado> | `docs/fundacao/entradas-do-dono.md` |
+| 1. Entradas do dono | <fechado / aberto / aberto com padrão provisório: D1, D2 / verde, não revisado> | `docs/fundacao/entradas-do-dono.md` |
 | 2. Levantamentos | | `docs/fundacao/levantamentos/` |
 | 3. Decisões e desenho | | `docs/fundacao/desenho.md` |
 | 4. Contratos | | `docs/fundacao/contratos.md` |

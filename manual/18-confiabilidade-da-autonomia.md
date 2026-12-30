@@ -34,7 +34,7 @@ O maquinário deste capítulo é para o efeito que compromete alguém. Os outros
 |---|---|---|
 | **Passo local repetível** | Gravar ou refazer um arquivo no disco da instalação | Não é efeito externo. O nome vem do conteúdo, e a gravação é em temporário, com troca de nome no fim. Tem cota, limpeza de temporário órfão, prazo de guarda, e o backup diz se o leva |
 | **Repetir é aceitável** | Reenviar um convite | Uma linha no mapa de falhas: "repetir é aceitável, porque...". Nada mais |
-| **Só gasta** | Chamada paga a modelo, sem chave nem consulta | Repete, com limite curto. Cada tentativa sem resposta conta a reserva como gasta e fica registrada na execução. Não vira tarefa para uma pessoa. A tentativa seguinte é outra operação, com reserva própria. Falha local depois da resposta, como disco cheio, não é falta de resposta: guarda-se o que chegou, e não se paga de novo (lição S19) |
+| **Só gasta** | Chamada paga a modelo, sem chave nem consulta | Repete, com limite curto. Cada tentativa sem resposta conta a reserva como gasta e fica registrada na execução. Não vira tarefa para uma pessoa. A tentativa seguinte é outra operação, com reserva própria. Falha local depois da resposta, como disco cheio, não é falta de resposta: guarda-se o que chegou, e não se paga de novo (lição S19). Confere-se o espaço antes de pagar; se mesmo assim não couber, a execução encerra em `failed`, sem nova chamada |
 | **Compromete** | Mensagem a cliente, compromisso, pagamento, publicação, apagamento, gasto acima do que o dono aceita perder numa execução | Todas as regras abaixo |
 
 Na dúvida entre dois tipos, vale o de baixo.
@@ -71,7 +71,7 @@ nomes de tabela são livres.
 |---|---|---|
 | **Execução** | Objetivo, agente e versão, `state`, `outcome`, próximo passo e hora de acordar, tentativas e máximo, token e prazo da reserva, até quando a batida renova, prazo da execução, pedido de cancelamento, chave da demanda, `correlation_id`, `causation_id` | Duas com a mesma chave da demanda; aberta, fora de `working`, sem hora de acordar; em `working` sem reserva; sair de terminal; `completed` com `outcome` em `unknown` |
 | **Passo** | Execução, nome do passo, resultado | O mesmo passo gravado duas vezes |
-| **Efeito** | Operação (execução e passo), chave, alvo, corpo e resumo dele, `expires_at`, `outcome` (nasce `unknown`), prazo da tentativa em curso, quantas tentativas estão sem resposta (soma antes de chamar; só a desconta uma resposta clara daquela tentativa, `applied` ou `not_applied`, ou a prova de que ela não saiu; erro interno do outro lado, resposta fora da forma e "ainda em andamento" não descontam), hora da próxima consulta enquanto `unknown`, recibo, como se soube | Dois efeitos para a mesma operação; mudar o que já é `applied` ou `not_applied` |
+| **Efeito** | Operação (execução e passo), chave, alvo, corpo e resumo dele, `expires_at`, `outcome` (nasce `unknown`), prazo da tentativa em curso, quantas tentativas estão sem resposta (soma antes de chamar; só a desconta uma resposta clara daquela tentativa, ou a prova de que ela não saiu. Resposta clara é `applied`, `not_applied` com `state` terminal, ou recusa; erro interno do outro lado, resposta fora da forma e "ainda em andamento" não descontam), hora da próxima consulta enquanto `unknown`, recibo, como se soube | Dois efeitos para a mesma operação; mudar o que já é `applied` ou `not_applied` |
 | **Aprovação** | Ação, conteúdo inteiro e resumo dele, quem pediu, prazo, `state`, quem decidiu, quando e por quê, `consumed_at` | Mudar o conteúdo; decidir duas vezes, mesmo que igual; consumir a que não está `approved`, ou a já consumida |
 | **Orçamento** | Unidade, alcance (a execução, ou a janela somada), reservado, gasto | Reservar acima do limite |
 | **Reserva de orçamento** | Orçamento, operação, valor, estado: reservada, acertada com o custo real, devolvida | Duas para a mesma operação no mesmo orçamento |
@@ -105,6 +105,10 @@ Depois que o pedido saiu, tudo o que não é uma resposta clara é `unknown`.
 | Confirmado | `applied` | Não |
 | Prazo vencido, conexão caída, erro interno do outro lado, resposta fora da forma | `unknown` | **Só pelas saídas abaixo** |
 
+**`not_applied` com `state` aberto não encerra o efeito.** É o recibo de quem ainda espera, por exemplo, a
+aprovação da própria casa: a ação pode sair depois. Aqui o efeito segue `unknown`, sem chave nova, e se
+consulta até o recibo fechar.
+
 Conexão recusada não encerra o efeito: enquanto se tenta de novo, ele segue aberto, com a mesma chave e a
 mesma licença. `not_applied` se grava na desistência.
 
@@ -121,14 +125,16 @@ quem ligou que não tinha conseguido (lição S1).
    do primeiro envio, o recibo pode ter sido apagado: a ausência não prova mais nada, e vai para uma pessoa.
    Dentro dela, a ausência só vira `not_applied` definitivo, que libera chave
    nova, em dois casos: venceu o `expires_at` que foi no pedido e uma consulta começada **depois** disso também não achou (lição S18); ou
-   nenhuma tentativa ficou sem resposta clara. Chave nova é operação nova: outro nome de passo na mesma execução,
+   nenhuma tentativa ficou sem resposta clara. Por isso a validade da chave é maior que o `expires_at`, com
+   folga para essa consulta: com as duas iguais, a ausência não conclui nada. Chave nova é operação nova: outro nome de passo na mesma execução,
    com licença e reserva próprias.
 2. **Repetir com a mesma chave e o mesmo corpo,** num receptor que declara respeitá-la e dentro da
-   validade dela.
+   validade dela. Só isso basta para repetir: `absence_is_proof` não é exigido, e serve apenas para concluir
+   `not_applied`.
 3. **Uma pessoa.** Vira pendência, com o que conferir e onde. O que ela conferiu grava o `outcome` do efeito
    e acerta a verba, com quem e quando; fechar só a pendência deixa a reserva presa (lição S13).
 
-**Prazo e cancelamento não atropelam a dúvida.** Antes de obedecer a um dos dois, consulta-se uma vez o
+**Prazo, cancelamento e capacidade desligada não atropelam a dúvida.** Antes de obedecer a um deles, consulta-se uma vez o
 efeito incerto, se o destino permite, venha o pedido de onde vier. Sem prova, a execução encerra com `outcome` em `unknown` e
 pendência, e a reconciliação continua atrás dele (lição S13).
 
