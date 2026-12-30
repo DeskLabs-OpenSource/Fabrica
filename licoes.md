@@ -8,7 +8,7 @@
 
 - **P1** é o primeiro produto (DeskcommCRM). **P2** é o segundo (DeskVoice).
 - **Fundação de ensaio** é um produto descartável, feito às cegas só com este manual e auditado por outro
-  agente. O erro foi medido nele; a regra que saiu dali ainda não rodou em produto nenhum.
+  agente. O erro foi medido nele, salvo onde a lição diz "achado de leitura"; a regra que saiu dali ainda não rodou em produto nenhum.
 - A coluna "Onde ver" aponta para a implementação de referência no repositório do P2, quando
   existe. **Ela mostra onde a peça está, e não que a peça já rodou.** O que a referência tem
   configurado e ainda não exercitou está em [`referencia.md`](referencia.md).
@@ -336,4 +336,4 @@ capítulo".
 | T3 | P2: no teste por voz, a trava de efeito externo valia só durante a conversa. As rotinas do fim da ligação ainda mandariam aviso e relatório. Achado na revisão, antes de publicar | A trava de efeito vale até a última rotina da demanda. Ferramenta sem resposta escrita reprova o teste, e não vai para a produção | Conformidade 20.7 | `docs/decisions/0024-playground-de-ligacao.md` |
 | T4 | Uma decisão entregue a um modelo passou para outro, mais barato, sem conjunto de casos. O custo caiu, e a qualidade não foi medida | Trocar modelo, instrução ou ferramenta pede o conjunto de casos antes e depois, com critério escrito antes e piso absoluto para o dano | Conformidade 20.5 | — |
 | T5 | A amostra de casos reais que serviria para validar um classificador não tinha nenhum exemplo do que ele procura. Um que respondesse sempre "não" acertaria tudo | O conjunto contém o dano e o caso legítimo parecido, em pares que diferem num fato só. A régua reprova quem responde sempre igual | Conformidade 20.6 | — |
-| T6 | Fundação de ensaio: treze sabotagens constavam como feitas, sem comando nem saída guardados. Outro auditor fez doze, e quatro proteções não tinham teste que as guardasse. Sem uma delas, o efeito existia e o registro dizia que não | A sabotagem guarda o comando e a saída. Quem audita sabota proteções que o autor não listou | Conformidade 20.3 | — |
+| T6 | Fundação de ensaio: as sabotagens constavam como feitas, sem comando nem saída guardados. Outro auditor fez as dele, e várias proteções não tinham teste que as guardasse. Sem uma delas, o efeito existia e o registro dizia que não | A sabotagem guarda o comando e a saída. Quem audita sabota proteções que o autor não listou | Conformidade 20.3 | — |

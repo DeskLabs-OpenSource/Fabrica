@@ -6,7 +6,7 @@
 
 ## Efeitos
 
-| Efeito | Tipo: repetir é aceitável, só gasta ou compromete, e por quê | Destino | Respeita chave de repetição? Por quanto tempo? Onde está dito? | Dá para consultar depois? | Sem as duas coisas, prefere-se repetir ou faltar? |
+| Efeito | Tipo: repetir é aceitável, só gasta ou compromete, e por quê | Destino | Respeita chave de repetição? Por quanto tempo? Onde está dito? | Dá para consultar depois? | Sem as duas coisas: quem confere, e onde? |
 |---|---|---|---|---|---|
 | <reenviar convite> | <repetir é aceitável, porque chega o mesmo link> | <e-mail> | — | — | — |
 | | | | | | |

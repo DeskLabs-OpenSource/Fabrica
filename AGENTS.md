@@ -84,5 +84,6 @@ DeskcommCRM. As dez fases foram executadas uma vez, e fora de ordem em dois pont
 capítulo 00 registra.
 
 Os capítulos 15 a 19 vêm da leitura cruzada do código dos dois produtos em dezembro de 2026. Nenhum
-produto foi fundado com eles, e parte das regras é contrato ou hipótese: a classe de cada uma está no
+produto foi fundado com eles: só uma fundação de ensaio, descartável, os seguiu (lições S13 a S16 e T6).
+Parte das regras é contrato ou hipótese: a classe de cada uma está no
 texto. A terceira fundação vai corrigir este manual, e é para isso que existe a devolução.

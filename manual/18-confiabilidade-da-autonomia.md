@@ -8,8 +8,8 @@
 ## Estado deste capítulo
 
 As regras 1 a 10 nasceram de erro achado nos produtos. **Boa parte foi achada na leitura do código e
-não reproduzida**, e cada lição do grupo S diz qual. A 11 e a 13 são prática de um produto, sem erro de
-origem, e a 12 é contrato. Nenhum produto cumpre as treze. As classes são as do
+não reproduzida**, e cada lição do grupo S diz qual. A 11 e a 13 são prática de um produto, e a 12 é
+contrato; parte das três ganhou erro de origem numa fundação de ensaio (lições S13, S14 e S16). Nenhum produto cumpre as treze. As classes são as do
 [capítulo 15](15-autonomia-do-produto.md).
 
 ## Decisões a registrar
@@ -71,7 +71,7 @@ nomes de tabela são livres.
 |---|---|---|
 | **Execução** | Objetivo, agente e versão, `state`, `outcome`, próximo passo e hora de acordar, tentativas e máximo, token e prazo da reserva, até quando a batida renova, prazo da execução, pedido de cancelamento, chave da demanda, `correlation_id`, `causation_id` | Duas com a mesma chave da demanda; aberta, fora de `working`, sem hora de acordar; em `working` sem reserva; sair de terminal; `completed` com `outcome` em `unknown` |
 | **Passo** | Execução, nome do passo, resultado | O mesmo passo gravado duas vezes |
-| **Efeito** | Operação (execução e passo), chave, alvo, corpo e resumo dele, `expires_at`, `outcome` (nasce `unknown`), prazo da tentativa em curso, recibo, como se soube | Dois efeitos para a mesma operação; mudar o que já é `applied` ou `not_applied` |
+| **Efeito** | Operação (execução e passo), chave, alvo, corpo e resumo dele, `expires_at`, `outcome` (nasce `unknown`), prazo da tentativa em curso, quantas tentativas estão sem resposta (soma antes de chamar; só a resposta daquela tentativa a desconta), recibo, como se soube | Dois efeitos para a mesma operação; mudar o que já é `applied` ou `not_applied` |
 | **Aprovação** | Ação, conteúdo inteiro e resumo dele, quem pediu, prazo, `state`, quem decidiu, quando e por quê, `consumed_at` | Mudar o conteúdo; decidir duas vezes; consumir a que não está `approved`, ou a já consumida |
 | **Orçamento** | Unidade, alcance (a execução, ou a janela somada), limite, reservado, gasto | Reservar acima do limite |
 | **Reserva de orçamento** | Orçamento, operação, valor, estado: reservada, acertada com o custo real, devolvida | Duas para a mesma operação no mesmo orçamento |
@@ -126,7 +126,7 @@ quem ligou que não tinha conseguido (lição S1).
    e acerta a verba, com quem e quando; fechar só a pendência deixa a reserva presa (lição S13).
 
 **Prazo e cancelamento não atropelam a dúvida.** Antes de obedecer a um dos dois, consulta-se uma vez o
-efeito incerto, venha o pedido de onde vier. Sem resposta, a execução encerra com `outcome` em `unknown` e
+efeito incerto, se o destino permite, venha o pedido de onde vier. Sem prova, a execução encerra com `outcome` em `unknown` e
 pendência, e a reconciliação continua atrás dele (lição S13).
 
 Recusa ou conexão recusada na repetição de um pedido incerto não prova que o primeiro falhou: "horário
@@ -189,7 +189,7 @@ sem batida, um trabalho longo e saudável era dado por morto, e duas execuções
 pessoa (lição S7).
 
 - **Token** novo a cada reserva. Toda escrita final confere o token; quem perdeu a vez não escreve.
-- **Prazo** no banco, com o relógio do banco. A transação também tem prazo, configurado no banco: processo
+- **Prazo** no banco, com o relógio do banco. A transação também tem prazo, configurado no banco e menor que o da reserva: processo
   congelado com a linha travada impede o recolhimento (lição S15).
 - **Batida** renova o prazo enquanto o trabalho anda, **com teto**. Processo vivo não é trabalho
   andando: sem teto, um trabalho travado segura a vez para sempre.
@@ -276,7 +276,7 @@ regra geral dele é refazer ou dar por feito.*
   isso, a pessoa aprova um texto e sai outro (lição S16).
 - **Sem resposta é não.** O operador só pode escolher outro padrão em aprovação interna de efeito
   reversível, e nunca no perfil `approvals`.
-- **Quem decide tem papel para isso,** e a decisão guarda quem, quando e o motivo da recusa.
+- **A decisão guarda** quem, quando e o motivo da recusa.
 - **O modelo não recebe a aprovação como texto.** Quem libera a execução é a linha no banco.
 
 *Classe: contrato.*
@@ -311,7 +311,7 @@ tipos do piso são experimentais.*
 ## Como provar
 
 - **O substituto do outro lado falha de propósito** em quatro pontos: antes de aplicar, depois de
-  aplicar e sem responder, respondendo fora da forma, e aplicando só depois da consulta. Sem o segundo, o teste não vê o defeito mais
+  aplicar e sem responder, respondendo fora da forma, e aplicando só depois da consulta (o pedido atrasado). Sem o segundo, o teste não vê o defeito mais
   caro. É a lição K32: o substituto cumpre também o comportamento.
 - **O processo é morto, e não encerrado.** Encerrar com educação exercita outro caminho. Para parar num
   ponto exato sem código de teste no produto, trave a tabela que o passo seguinte usa, ou segure a resposta
@@ -336,8 +336,8 @@ tipos do piso são experimentais.*
 ## O que este capítulo não resolve
 
 - **Efeito que compromete, em receptor sem chave nem consulta.** Aí não há como garantir "uma vez".
-  Escolhe-se, por efeito e por escrito, entre poder repetir e poder faltar, e a dúvida vai para uma
-  pessoa.
+  Faz-se uma tentativa só: o efeito pode faltar, e a dúvida vai para uma pessoa. Se repetir é aceitável, o
+  efeito é do outro tipo do piso, com o porquê escrito.
 - **Desfazer.** Compensar um efeito é outro efeito, com chave, recibo e, às vezes, aprovação. Nenhum
   produto tem isso como peça geral.
 - **O pacote pronto.** A DeskLabs Autonomy se propõe a implementar estas regras no Postgres do próprio

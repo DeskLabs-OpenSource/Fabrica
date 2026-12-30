@@ -240,9 +240,9 @@ linha no `FAILURE-MODES.md`, com o tipo.
 Na ordem:
 
 1. O documento de autoridade (`modelos/AGENTS-do-produto.md`), os arquivos de contribuição, as
-   doutrinas (as herdadas e as do domínio, capítulo 09) e as cercas de toda fundação
-   (capítulo 05) cuja peça já existe, e a varredura de segredo. Tudo isso antes da primeira linha de
-   produto. As outras entram no mesmo commit da peça que guardam, e a ausência fica registrada.
+   doutrinas (as herdadas e as do domínio, capítulo 09), a varredura de segredo e as cercas de toda
+   fundação (capítulo 05) cuja peça já existe. Tudo isso antes da primeira linha de produto. As cercas que
+   faltam entram no mesmo commit da peça que guardam, e até lá ficam em `nao-exercitado.md`.
 2. O núcleo: banco, porta única por organização, registro de eventos, fila. A fila nasce com reserva,
    prazo e limite de tentativas, e a execução, com `correlation_id` (capítulo 18). Remendar isso depois
    é refazer a fila.
@@ -264,7 +264,7 @@ Na ordem:
 **Os passos 1 a 3 são a fatia vertical:** uma demanda só, da entrada ao desfecho registrado, com o mínimo
 de cada peça que ela atravessa. Ficam fora o painel, o design system, o instalador, o segundo agente e o
 par. É também onde se para com padrão provisório. Sem painel, a aprovação entra por um comando, que mostra o
-conteúdo inteiro, pede o começo do resumo que a pessoa viu e grava a decisão no banco, como a tela fará depois.
+conteúdo inteiro, pede os primeiros caracteres do resumo criptográfico que a pessoa viu e grava a decisão no banco, como a tela fará depois.
 Pessoa e papel ficam numa tabela mínima; a falta de autenticação vai para `nao-exercitado.md`.
 
 **Portão da fatia vertical:** um comando a roda sem credencial, com a saída lida. Ela termina no desfecho

@@ -10,7 +10,7 @@
 
 As regras com lição de origem nasceram de erro achado nos dois produtos. Várias vêm da leitura do código,
 sem reprodução, e a lição diz quando é assim. **Nenhum produto foi fundado
-com este capítulo na mão,** e nenhum tem os quinze componentes inteiros.
+com este capítulo na mão:** só uma fundação de ensaio, descartável, o seguiu. Nenhum tem os quinze componentes inteiros.
 
 Todo texto que manda alguma coisa diz a sua classe:
 
@@ -180,14 +180,15 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
   `failed`, `canceled`, `rejected`. Os quatro últimos são terminais. O efeito no mundo é outro
   campo, `outcome`: `applied`, `not_applied`, `unknown`. *Classe: contrato.*
 - **O `outcome` da execução vem dos efeitos dela.** Aberta, fica vazio. No fim: `unknown` se algum efeito
-  está assim; senão `applied` se algum está; senão `not_applied`. A reconciliação ainda corrige o `outcome`
+  que compromete (capítulo 18, "O piso") está assim; senão `applied` se algum efeito saiu; senão
+  `not_applied`. A reconciliação ainda corrige o `outcome`
   de execução terminada, e só ele (lição S13).
 - **Como cada encerramento fica.** O `outcome` é sempre o que de fato saiu; efeito que compromete e
   ficou `unknown` abre pendência em qualquer linha. *Classe: contrato.*
 
 | Motivo do encerramento | `state` | `outcome` | Abre pendência? |
 |---|---|---|---|
-| Objetivo cumprido | `completed` | `applied` | Não |
+| Objetivo cumprido | `completed` | `applied`; `not_applied` se não houve efeito fora do banco | Não |
 | Avaliou, e não havia o que fazer | `completed` | `not_applied` | Não |
 | Recusada antes de começar: sem permissão, sem saldo, pedido inválido | `rejected` | `not_applied` | Não: quem pediu recebe o motivo |
 | Cancelada por uma pessoa, ou aprovação negada sem outro caminho | `canceled` | O que já saiu | Não: a pessoa já sabe |
@@ -204,8 +205,8 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
 | `working` | `submitted` | Falhou com conserto (com recuo), adiou, ou a reserva venceu |
 | `working` | `input_required` | Espera uma aprovação, uma pessoa ou a próxima consulta de um efeito em `unknown`. A hora de acordar é o prazo da espera |
 | `input_required` | `working` | Chegou o que se esperava, ou o prazo venceu. Quem retoma lê a decisão e o relógio no banco, e só então age ou encerra. A volta soma tentativa, como toda reserva; esperar de novo a devolve |
-| `submitted`, `working` | `rejected` | Recusada antes de qualquer efeito |
-| `working` | `completed` | Todos os passos fecharam, e nenhum efeito está em `unknown` |
+| `submitted`, `working` | `rejected` | Recusada na conferência de entrada, antes do primeiro passo. Teto atingido depois disso é `canceled` |
+| `working` | `completed` | Todos os passos fecharam, e nenhum efeito que compromete está em `unknown` |
 | qualquer aberto | `canceled` | Uma pessoa cancelou, ou uma regra encerrou. Quem está em `working` para no próximo passo, e é ele que grava o fim |
 | qualquer aberto | `failed` | Tentativas esgotadas, prazo da execução vencido ou erro sem conserto |
 

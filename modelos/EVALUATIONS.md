@@ -17,7 +17,8 @@
 ## Comportamentos
 
 Resultado: **provado**, **reprovado**, **não se aplica** (com o motivo) ou **não exercitado** (com
-o que falta). "Visto falhando" diz que proteção foi retirada.
+o que falta). "Visto falhando" diz que proteção foi retirada e onde estão o
+comando e a saída.
 
 | Nº | Comportamento | Camada | Cenário neste produto: condição inicial e ação | Evidência e critério | Mecanismo | Visto falhando | Resultado |
 |---|---|---|---|---|---|---|---|
