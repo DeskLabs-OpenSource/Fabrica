@@ -134,7 +134,8 @@ para o resto.
 ### 6. Entre dois produtos, o incerto tem três cuidados a mais
 
 *Classe:* comprovada (lições S2, S3 e S4); os nomes dos campos são contrato. Os consertos de
-S2 e S3 estão publicados. De S4, está publicado o de quem lê: quem responde ainda põe o estado no corpo.
+S2 e S3 estão publicados. De S4, está publicado o de quem lê: quem responde ainda põe o estado no corpo, e
+desde a 1.182.0 marca ali também a dúvida.
 
 A chave gravada antes do efeito, o recibo antes de qualquer pré-condição, "aceito não é feito" e o
 prazo de quem chama estão no [capítulo 18](18-confiabilidade-da-autonomia.md), regras 2 a 6. Valem
