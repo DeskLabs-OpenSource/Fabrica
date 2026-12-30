@@ -147,7 +147,7 @@ atualizadas a cada auditoria:
 - o resultado de cada item de [`conformidade.md`](conformidade.md), no relatório mais recente
   (arquivo `conformidade-<data>.md`).
 
-**Estado conferido em 29/12/2026,** na versão 0.76.0: os dois arquivos estão no ramo principal, em
+**Estado conferido em 30/12/2026,** na versão 0.77.0: os dois arquivos estão no ramo principal, em
 `docs/fundacao/`. A última auditoria é de 12/11/2026, e a referência mudou muito desde então: **o relatório
 dela diz menos do que o código faz hoje.** Confira a peça, e não só a linha.
 

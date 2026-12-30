@@ -117,12 +117,11 @@ agentes mantém o repositório (14), como o produto trabalha sozinho na máquina
 | Repositório | O que é | Endereço | Estado |
 |---|---|---|---|
 | DeskLabs Protocol | O contrato entre dois produtos instalados: um perfil sobre padrões abertos, com verificador | `https://github.com/DeskLabs-OpenSource/Protocol` | Experimental, público, versão 0.1.0 |
-| DeskLabs Autonomy | Biblioteca pequena com as mecânicas do capítulo 18, no Postgres do próprio produto | `https://github.com/DeskLabs-OpenSource/Autonomy` | Experimental, ainda privado |
+| DeskLabs Autonomy | Biblioteca pequena com as mecânicas do capítulo 18, no Postgres do próprio produto | `https://github.com/DeskLabs-OpenSource/Autonomy` | Experimental, público, versão 0.1.0, sem nenhum produto que a use |
 
-Enquanto a Autonomy está privada, o endereço dele só abre para quem tem acesso. **Nenhum dos dois é
-requisito.** O manual traz o que é preciso para fundar e auditar sem abri-los. Quem usa a Autonomy adota
-módulo a módulo, com versão fixa, e nenhum produto precisa de servidor central, de outro produto instalado
-nem de repositório privado para funcionar ([decisões 2 e 4](decisoes.md)).
+**Nenhum dos dois é requisito.** O manual traz o que é preciso para fundar e auditar sem abri-los. Quem usa
+a Autonomy adota módulo a módulo, com versão fixa, e nenhum produto precisa de servidor central, de outro
+produto instalado nem de repositório privado para funcionar ([decisões 2 e 4](decisoes.md)).
 
 ## O que não tem aqui, de propósito
 

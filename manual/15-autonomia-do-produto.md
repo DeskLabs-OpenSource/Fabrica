@@ -398,7 +398,7 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
   termina dentro do prazo da reserva.
 - **Critério de aceite.** Nenhuma tarefa vencida sem estar na tela, e nenhuma morta sem pendência.
 - **Referência.** P1: `lib/agent-engine/queue/queue.ts` e `lib/agent-engine/queue/lease-vivo.ts`.
-  P2: `packages/core/src/queue.ts` (sem reserva com prazo).
+  P2: `packages/core/src/queue.ts` (prazo e recolhimento contínuo, sem token nem batida).
 
 ### 10. Aprovação e intervenção humana
 
