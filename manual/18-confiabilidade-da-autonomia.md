@@ -239,9 +239,10 @@ fica marcada na fila, o que viria depois dela não acontece, e quase nenhuma abr
 S10).
 
 A falha definitiva e a pendência visível são gravadas juntas. Não existe tarefa morta sem linha na
-tela. Uma pendência resolve o caso que a abriu, e não esconde outro da mesma conversa (lição S21). Avisos iguais se juntam num só, com contagem, para o alarme não virar ruído (lição O14), e a
-pendência oferece refazer, que cria tentativa nova com o histórico da antiga. *Classe: comprovada; o
-botão de refazer é experimental.*
+tela. Uma pendência resolve o caso que a abriu, e não esconde outro da mesma conversa (lição S21).
+Avisos iguais se juntam num só, com contagem, para o alarme não virar ruído (lição O14), e a pendência
+oferece refazer, que cria tentativa nova com o histórico da antiga. *Classe: comprovada; o botão de
+refazer é experimental.*
 
 ### 10. O fim e o próximo passo são gravados juntos
 
@@ -273,7 +274,7 @@ regra geral dele é refazer ou dar por feito.*
 ### 12. A aprovação amarra a ação exata
 
 - **O que se aprova** é a ferramenta, o alvo e os argumentos inteiros, com o resumo criptográfico
-  deles. Mudou um caractere, é outro pedido.
+  deles. Mudou um caractere, é outro pedido (lição S20).
 - **O que se vê é o que se executa.** Texto que não cabe na tela é recusado, e não cortado.
 - **Arquivo se aprova pela soma criptográfica.** A pessoa abre o arquivo por essa soma, e ela é
   recalculada do disco antes do efeito.

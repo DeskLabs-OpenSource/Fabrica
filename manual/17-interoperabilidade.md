@@ -11,9 +11,10 @@ Existe uma integração escrita entre os dois produtos: o DeskVoice marca, remar
 agenda do DeskcommCRM durante a ligação. Cada lado tem os seus testes. O que já foi medido:
 
 - **três leituras,** contra um CRM real, em 24/11/2026, antes de o conector entrar;
-- **marcar e remarcar,** em 29/12/2026, numa bancada: o código dos dois em processos separados, por HTTP,
+- **marcar e remarcar,** em 29 e 30/12/2026, numa bancada: o código dos dois em processos separados, por HTTP,
   com telefonia simulada. Cobriu resposta perdida, repetição, chamadas ao mesmo tempo e queda no meio. Os
-  consertos saíram no DeskVoice 0.77.0 e no DeskcommCRM 1.181.0.
+  consertos saíram no DeskVoice 0.77.0 e no DeskcommCRM 1.181.0 e 1.182.0. A consulta do recibo exige a
+  1.182.0: com um CRM anterior, o que fica sem resposta vai para uma pessoa conferir.
 
 **Uma ligação real, com as duas instalações reais, nunca foi exercitada.** Os erros contados aqui foram
 achados lendo e testando os dois códigos.
@@ -132,8 +133,8 @@ para o resto.
 
 ### 6. Entre dois produtos, o incerto tem três cuidados a mais
 
-*Classe:* comprovada (lições S2, S3 e S4); os nomes dos campos são contrato. Os consertos
-estão publicados desde 30/12/2026.
+*Classe:* comprovada (lições S2, S3 e S4); os nomes dos campos são contrato. Os consertos de
+S2 e S3 estão publicados. De S4, está publicado o de quem lê: quem responde ainda põe o estado no corpo.
 
 A chave gravada antes do efeito, o recibo antes de qualquer pré-condição, "aceito não é feito" e o
 prazo de quem chama estão no [capítulo 18](18-confiabilidade-da-autonomia.md), regras 2 a 6. Valem
