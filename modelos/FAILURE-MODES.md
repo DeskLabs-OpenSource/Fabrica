@@ -25,7 +25,8 @@
 | Pedido repetido com a mesma chave | | <o do primeiro> | | | |
 | Mesma chave, corpo diferente | | <o do primeiro não muda> | | | |
 | Destino sem chave nem consulta, e a resposta se perde | | `unknown` | <não se repete depois que pode ter saído; pendência para uma pessoa> | | |
-| Execução cancelada, ou prazo vencido, com o efeito em `unknown` | | <consulta uma vez; sem prova, `unknown`> | | | |
+| O outro lado espera a própria aprovação: recibo `not_applied`, com `state` aberto | | `unknown` | <consulta até o recibo fechar; sem chave nova> | | |
+| Execução cancelada, prazo vencido ou capacidade desligada, com o efeito em `unknown` | | <consulta uma vez; sem prova, `unknown`> | | | |
 | Outro lado fora do ar por horas | | | | | |
 
 ## Falhas de dentro

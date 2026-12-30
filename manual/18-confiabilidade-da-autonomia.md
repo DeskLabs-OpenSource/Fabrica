@@ -126,11 +126,12 @@ quem ligou que não tinha conseguido (lição S1).
    Dentro dela, a ausência só vira `not_applied` definitivo, que libera chave
    nova, em dois casos: venceu o `expires_at` que foi no pedido e uma consulta começada **depois** disso também não achou (lição S18); ou
    nenhuma tentativa ficou sem resposta clara. Por isso a validade da chave é maior que o `expires_at`, com
-   folga para essa consulta: com as duas iguais, a ausência não conclui nada. Chave nova é operação nova: outro nome de passo na mesma execução,
+   folga para essa consulta: com as duas iguais, a ausência não conclui nada. Se o destino não aceita `expires_at`, ela nunca
+   prova, e o tempo limite da chamada não o substitui. Chave nova é operação nova: outro nome de passo na mesma execução,
    com licença e reserva próprias.
 2. **Repetir com a mesma chave e o mesmo corpo,** num receptor que declara respeitá-la e dentro da
-   validade dela. Só isso basta para repetir: `absence_is_proof` não é exigido, e serve apenas para concluir
-   `not_applied`.
+   validade dela. Do lado do receptor, só isso basta: `absence_is_proof` serve apenas para concluir
+   `not_applied`. Do seu lado, a capacidade ainda tem de estar ligada (regra 12).
 3. **Uma pessoa.** Vira pendência, com o que conferir e onde. O que ela conferiu grava o `outcome` do efeito
    e acerta a verba, com quem e quando; fechar só a pendência deixa a reserva presa (lição S13).
 
