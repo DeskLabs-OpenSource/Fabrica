@@ -99,6 +99,10 @@ Independem do produto:
 - espelho de skills em sincronia;
 - toda cerca tem dono, motivo e data.
 
+Cerca que lê texto deixa passar a outra forma de escrever a mesma coisa: a importação dinâmica, a tabela
+criada com `if not exists`. O que o banco sabe se confere no catálogo dele, depois das migrations, e o que
+sobra tenta a segunda forma antes de valer (lição T8).
+
 ## O CI
 
 ### Check de contribuição só mede o que ela mudou

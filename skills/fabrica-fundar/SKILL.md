@@ -84,7 +84,7 @@ Tudo o que a fundação produz tem lugar e nome:
 | `docs/fundacao/ESTADO.md` | 1 | `modelos/ESTADO.md` |
 | `docs/fundacao/entradas-do-dono.md` | 1 | — |
 | `docs/fundacao/pedidos-de-decisao.md` | 1, um título por pedido: D1, D2... | `modelos/pedido-de-decisao.md` |
-| `docs/fundacao/levantamentos/` | 2 | — |
+| `docs/fundacao/levantamentos/`: `publico.md`, `stack.md`, `dominio.md` | 2 | — |
 | `docs/fundacao/desenho.md` | 3 | `modelos/desenho-da-fundacao.md` |
 | `VISION.md`, `GOVERNANCE.md` | 3 | `modelos/VISION.md`, `modelos/GOVERNANCE.md` |
 | `docs/decisions/` | 3 | `modelos/registro-de-decisao.md` |
@@ -161,7 +161,7 @@ Quatro relatórios, mais um quinto se houver produto irmão. O primeiro já est�
 (`licoes.md`). Os outros:
 
 - **O que o público pede e do que reclama.** Pergunte ao dono onde está esse público e que
-  acesso você tem. Se o produto não tem antecessor, leia as issues e as avaliações de dois ou
+  acesso você tem. Se o produto não tem antecessor, ou o dono não responde, leia as issues e as avaliações de dois ou
   três produtos que resolvem o mesmo problema, e marque o relatório como evidência indireta.
 - **A stack do domínio,** pelos critérios do capítulo 03, na ordem. Cada afirmação marcada como
   fato lido, estimativa ou não verificado, com a data. O relatório responde ainda: qual é a peça de
@@ -243,6 +243,7 @@ Na ordem:
    doutrinas (as herdadas e as do domínio, capítulo 09), a varredura de segredo e as cercas de toda
    fundação (capítulo 05) cuja peça já existe. Tudo isso antes da primeira linha de produto. As cercas que
    faltam entram no mesmo commit da peça que guardam, e até lá ficam em `nao-exercitado.md`.
+   A doutrina cita a peça que ainda não existe como "ainda não cobrado", sem caminho.
 2. O núcleo: banco, porta única por organização, registro de eventos, fila. A fila nasce com reserva,
    prazo e limite de tentativas, e a execução, com `correlation_id` (capítulo 18). Remendar isso depois
    é refazer a fila.
@@ -266,6 +267,7 @@ de cada peça que ela atravessa. Ficam fora o painel, o design system, o instala
 par. É também onde se para com padrão provisório. Sem painel, a aprovação entra por um comando, que mostra o
 conteúdo inteiro, pede os primeiros caracteres do resumo criptográfico que a pessoa viu e grava a decisão no banco, como a tela fará depois.
 Pessoa e papel ficam numa tabela mínima; a falta de autenticação vai para `nao-exercitado.md`.
+A pendência listada por um comando basta como aviso na fatia, e vai para a mesma lista.
 
 **Portão da fatia vertical:** um comando a roda sem credencial, com a saída lida. Ela termina no desfecho
 certo também com o processo morto no meio e, se há efeito que compromete, com a resposta perdida depois

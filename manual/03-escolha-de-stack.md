@@ -73,7 +73,8 @@ uma consulta em laço curto consumia recursos com o sistema parado.
 
 Confira na fonte, com data:
 
-- a licença permite redistribuir e revender;
+- a licença permite redistribuir e revender, e é a da construção que você distribui: um codificador
+  opcional pode mudar a do pacote inteiro;
 - instalar por conta própria não exige chave presa a domínio nem versão paga;
 - o projeto recebeu mudanças recentemente e não avisa que está instável.
 

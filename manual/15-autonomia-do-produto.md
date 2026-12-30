@@ -195,7 +195,7 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
 | Avaliou, e não havia o que fazer | `completed` | `not_applied` | Não |
 | Recusada antes de começar: sem permissão, pedido inválido, sem saldo que renove antes do prazo da execução (capítulo 18, regra 8) | `rejected` | `not_applied` | Não: quem pediu recebe o motivo |
 | Cancelada por uma pessoa, ou aprovação negada sem outro caminho | `canceled` | O que já saiu | Não: a pessoa já sabe |
-| Encerrada por regra: aprovação vencida, recusas esgotadas, teto atingido depois de começar, mesmo antes do primeiro efeito (o que só adia está no capítulo 18, regra 8) | `canceled` | O que já saiu | Sim: ninguém decidiu isto |
+| Encerrada por regra: aprovação vencida, recusas esgotadas, teto atingido depois de começar, mesmo antes do primeiro efeito, capacidade desligada no meio (o que só adia está no capítulo 18, regra 8) | `canceled` | O que já saiu | Sim: ninguém decidiu isto |
 | Tentativas esgotadas, prazo da execução vencido ou erro sem conserto | `failed` | O que já saiu | Sim, na mesma transação |
 
 - **As transições permitidas.** O que não está na tabela é recusado pelo banco. *Classe: experimental: a
@@ -237,7 +237,8 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
   limites); quem publica; o que acontece com o que está em andamento quando a versão muda.
 - **Contratos.** Definição versionada e imutável, com um ponteiro para a versão em vigor. A
   execução guarda a versão com que nasceu. Modelo em [`modelos/AGENT.md`](../modelos/AGENT.md).
-- **Invariantes.** Toda ação registrada leva o agente e a versão (lição Q4). O registro
+- **Invariantes.** Toda ação registrada leva o agente e a versão (lição Q4); a que o código do fluxo faz leva o
+  nome do passo. O registro
   nunca atribui a uma pessoa o que um agente fez. *Classe: a primeira, comprovada; a segunda,
   contrato.*
 - **Antipadrões.** Editar a definição por cima. Agente que usa a credencial da pessoa que o criou.

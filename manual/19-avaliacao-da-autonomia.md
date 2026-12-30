@@ -70,7 +70,8 @@ a linha do compromisso é a evidência.
 *Classe:* comprovada (lições K3 e H3; capítulo 05).
 
 Para comportamento autônomo, a sabotagem é específica: tira-se a **proteção**, e não o recurso.
-Confira se o vermelho veio pelo motivo previsto. Exemplos que servem a qualquer produto:
+Antes, rode o mesmo comando na cópia sem sabotagem: ele tem de passar. Depois, confira se o vermelho veio
+pelo motivo previsto (lição T7). Exemplos que servem a qualquer produto:
 
 | Proteção | Sabotagem | O que tem de ficar vermelho |
 |---|---|---|

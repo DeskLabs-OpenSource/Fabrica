@@ -34,7 +34,7 @@ O maquinário deste capítulo é para o efeito que compromete alguém. Os outros
 |---|---|---|
 | **Passo local repetível** | Gravar ou refazer um arquivo no disco da instalação | Não é efeito externo. O nome vem do conteúdo, e a gravação é em temporário, com troca de nome no fim. Tem cota, limpeza de temporário órfão, prazo de guarda, e o backup diz se o leva |
 | **Repetir é aceitável** | Reenviar um convite | Uma linha no mapa de falhas: "repetir é aceitável, porque...". Nada mais |
-| **Só gasta** | Chamada paga a modelo, sem chave nem consulta | Repete, com limite curto. Cada tentativa sem resposta conta a reserva como gasta e fica registrada na execução. Não vira tarefa para uma pessoa |
+| **Só gasta** | Chamada paga a modelo, sem chave nem consulta | Repete, com limite curto. Cada tentativa sem resposta conta a reserva como gasta e fica registrada na execução. Não vira tarefa para uma pessoa. A tentativa seguinte é outra operação, com reserva própria. Falha local depois da resposta, como disco cheio, não é falta de resposta: guarda-se o que chegou, e não se paga de novo (lição S19) |
 | **Compromete** | Mensagem a cliente, compromisso, pagamento, publicação, apagamento, gasto acima do que o dono aceita perder numa execução | Todas as regras abaixo |
 
 Na dúvida entre dois tipos, vale o de baixo.
@@ -71,9 +71,9 @@ nomes de tabela são livres.
 |---|---|---|
 | **Execução** | Objetivo, agente e versão, `state`, `outcome`, próximo passo e hora de acordar, tentativas e máximo, token e prazo da reserva, até quando a batida renova, prazo da execução, pedido de cancelamento, chave da demanda, `correlation_id`, `causation_id` | Duas com a mesma chave da demanda; aberta, fora de `working`, sem hora de acordar; em `working` sem reserva; sair de terminal; `completed` com `outcome` em `unknown` |
 | **Passo** | Execução, nome do passo, resultado | O mesmo passo gravado duas vezes |
-| **Efeito** | Operação (execução e passo), chave, alvo, corpo e resumo dele, `expires_at`, `outcome` (nasce `unknown`), prazo da tentativa em curso, quantas tentativas estão sem resposta (soma antes de chamar; só a desconta uma resposta clara daquela tentativa, `applied` ou `not_applied`, ou a prova de que ela não saiu; erro interno do outro lado, resposta fora da forma e "ainda em andamento" não descontam), recibo, como se soube | Dois efeitos para a mesma operação; mudar o que já é `applied` ou `not_applied` |
-| **Aprovação** | Ação, conteúdo inteiro e resumo dele, quem pediu, prazo, `state`, quem decidiu, quando e por quê, `consumed_at` | Mudar o conteúdo; decidir duas vezes; consumir a que não está `approved`, ou a já consumida |
-| **Orçamento** | Unidade, alcance (a execução, ou a janela somada), limite, reservado, gasto | Reservar acima do limite |
+| **Efeito** | Operação (execução e passo), chave, alvo, corpo e resumo dele, `expires_at`, `outcome` (nasce `unknown`), prazo da tentativa em curso, quantas tentativas estão sem resposta (soma antes de chamar; só a desconta uma resposta clara daquela tentativa, `applied` ou `not_applied`, ou a prova de que ela não saiu; erro interno do outro lado, resposta fora da forma e "ainda em andamento" não descontam), hora da próxima consulta enquanto `unknown`, recibo, como se soube | Dois efeitos para a mesma operação; mudar o que já é `applied` ou `not_applied` |
+| **Aprovação** | Ação, conteúdo inteiro e resumo dele, quem pediu, prazo, `state`, quem decidiu, quando e por quê, `consumed_at` | Mudar o conteúdo; decidir duas vezes, mesmo que igual; consumir a que não está `approved`, ou a já consumida |
+| **Orçamento** | Unidade, alcance (a execução, ou a janela somada), reservado, gasto | Reservar acima do limite |
 | **Reserva de orçamento** | Orçamento, operação, valor, estado: reservada, acertada com o custo real, devolvida | Duas para a mesma operação no mesmo orçamento |
 | **Pendência** | Execução, motivo, dono, prazo, o que a pessoa resolveu | — |
 | **Evento** | O fato, a hora, o agente e a versão, `correlation_id`, `causation_id` | Alterar e apagar, para o papel da aplicação |
@@ -120,7 +120,7 @@ quem ligou que não tinha conseguido (lição S1).
    vencer o `expires_at` e consulta-se de novo, ou vai para uma pessoa. Passada a validade da chave, contada
    do primeiro envio, o recibo pode ter sido apagado: a ausência não prova mais nada, e vai para uma pessoa.
    Dentro dela, a ausência só vira `not_applied` definitivo, que libera chave
-   nova, em dois casos: venceu o `expires_at` que foi no pedido e uma nova consulta também não achou; ou
+   nova, em dois casos: venceu o `expires_at` que foi no pedido e uma consulta começada **depois** disso também não achou (lição S18); ou
    nenhuma tentativa ficou sem resposta clara. Chave nova é operação nova: outro nome de passo na mesma execução,
    com licença e reserva próprias.
 2. **Repetir com a mesma chave e o mesmo corpo,** num receptor que declara respeitá-la e dentro da
@@ -146,6 +146,9 @@ fecha a dúvida. O estado precisa existir para o eco ter onde encaixar.
 - **Uma por intenção,** em formato de identificador aleatório. O resumo dos argumentos não serve:
   marcar em A, mudar para B, voltar para A e ir de novo para B são quatro intenções, e as repetidas
   têm os mesmos argumentos.
+- **Se quem emite o identificador é o receptor,** como a sessão de um envio retomável, são dois passos: abrir a
+  sessão e gravar o identificador dela; só então enviar. Sessão expirada não prova que nada saiu. *Classe:
+  experimental: nenhum produto a usou.*
 - **Gravada antes de sair,** no banco. Chave em memória some na queda, que é quando faz falta.
 - **Igual em toda repetição** enquanto o efeito estiver incerto. Pedido diferente leva chave nova.
 - **Ao lado dela, o resumo do corpo.** Mesma chave com corpo diferente é conflito, e o receptor
@@ -268,16 +271,20 @@ regra geral dele é refazer ou dar por feito.*
 - **Arquivo se aprova pela soma criptográfica.** A pessoa abre o arquivo por essa soma, e ela é
   recalculada do disco antes do efeito.
 - **O prazo é conferido no ato** de decidir e no ato de executar. A varredura só arruma a lista.
+  Licença aprovada e não usada no prazo vira `expired`.
 - **Uso único.** `consumed_at` é gravado antes do efeito, de forma durável: na transação da intenção, ou
   num passo anterior da mesma execução, que a retomada lê. O perfil `approvals` do Protocol pede a
   primeira forma.
 - **A licença é da operação, e não da tentativa.** Repetir o incerto com a mesma chave não pede outra: é a
   mesma ação. Chave nova, depois de `not_applied` provado, pede licença nova.
+- **Repetir confere se a capacidade segue ligada.** Desligada, só se consulta: quem desligou não espera ver
+  mais nada sair (lição S17).
 - **Enquanto espera, a execução fica em `input_required`,** sem reserva e sem gastar tentativa, e acorda na
   decisão ou no prazo. Processo parado à espera de uma pessoa cai junto com a primeira queda.
 - **Quem decide tem o papel, e vê tudo.** O papel é conferido no mesmo comando que grava a decisão, e vale
   também para quem resolve pendência. Caractere que não aparece na tela é mostrado pelo código dele: sem
-  isso, a pessoa aprova um texto e sai outro (lição S16).
+  isso, a pessoa aprova um texto e sai outro (lição S16). Texto de fora não quebra a linha do rótulo que o
+  apresenta, nem alarga a tela a ponto de esconder o resto.
 - **Sem resposta é não.** O operador só pode escolher outro padrão em aprovação interna de efeito
   reversível, e nunca no perfil `approvals`.
 - **A decisão guarda** quem, quando e o motivo da recusa.
@@ -296,7 +303,8 @@ O gasto registrado chega tarde: duas chamadas simultâneas leem o mesmo saldo e 
 - **Na dúvida, gastou.** Só devolve a vaga quem prova que recusou antes de qualquer efeito.
 - **Preço desconhecido** fica marcado como desconhecido, e não como zero.
 - **Dois tetos,** por execução e somado (lição K15), e a fatia do filho sai do pai (capítulo 16).
-- **Reserva abandonada** é acertada pela reconciliação, e nunca devolvida sem olhar o efeito.
+- **Reserva abandonada** é acertada pela reconciliação, e nunca devolvida sem olhar o efeito. A do que só
+  gasta e ficou sem resposta é acertada como gasta no próprio encerramento da execução.
 - **O que protege não para por orçamento:** o aviso a uma pessoa e o encerramento educado têm lugar
   garantido.
 
