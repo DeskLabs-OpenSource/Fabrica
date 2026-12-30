@@ -16,6 +16,9 @@ A Fábrica está em `${FABRICA_HOME:-$HOME/.desklabs/fabrica}`. Atualize-a antes
 curl -fsSL https://raw.githubusercontent.com/DeskLabs-OpenSource/Fabrica/main/install.sh | bash
 ```
 
+O fim da saída diz a versão. Com `VERSÃO ANTIGA:`, a régua pode estar atrasada: tente de novo, ou diga isso
+no topo do relatório. Se a versão mudou, releia este arquivo a partir da cópia.
+
 Leia `conformidade.md` inteiro e `licoes.md` inteiro. Leia o capítulo do manual de cada seção
 antes de julgar os itens dela.
 
@@ -40,11 +43,21 @@ Regras da medição:
 - **Presença de um nome no código não é prova de comportamento.**
 - **Uma cerca só conta se guarda o que o texto diz.** Abra a cerca.
 - **Itens de nível C** só valem se a condição escrita neles existe. Senão, "não se aplica".
+- **Seções 16 a 20:** leia antes o texto no topo da seção 16. Ele separa o produto fundado depois daqueles
+  capítulos, em que o item vale já, do produto já publicado, em que ele passa a valer na próxima mudança
+  que tocar a peça. Neste, liste as peças que ainda não cumprem numa tabela à parte, sem contá-las como
+  "não conforme".
+- **Item de classe experimental** se mede e se devolve à Fábrica. Não impede publicação nem entra no plano de
+  convergência sem o dono pedir.
+- **A falta de um documento de autonomia não prova a falta da mecânica,** e o contrário também. Meça a
+  peça no código, e o documento em separado.
 - Uma busca que volta vazia pode ser uma busca errada. Antes de concluir que algo não existe,
   rode a mesma busca contra um caso que você sabe que existe.
 
 Escreva o resultado em `docs/fundacao/conformidade-<AAAA-MM-DD>.md` no repositório auditado: uma
-tabela por seção, e no topo a contagem de cada resultado e o identificador do commit medido.
+tabela por seção, e no topo a contagem de cada resultado, o identificador do commit medido e o da Fábrica
+(`git -C "${FABRICA_HOME:-$HOME/.desklabs/fabrica}" rev-parse HEAD`). Se o repositório é público, falha de segurança aberta entra só como
+"não conforme, relato no canal privado", e o detalhe vai por esse canal.
 
 ## Convergir
 
@@ -55,18 +68,21 @@ Só se a pessoa pediu para adaptar. Para cada item não conforme, uma de três s
    segue `modelos/registro-de-decisao.md`, com o custo de divergir. Se a razão for melhor que a
    do manual, anote para devolver à Fábrica.
 3. **Pedir decisão ao dono.** Quando é dele: parceiro, fronteira, licença, versão maior, o que
-   nasce desligado, mudança numa regra de produto. Use `modelos/pedido-de-decisao.md`, com o
+   nasce desligado, mudança numa regra de produto, o nível de autonomia de uma capacidade, os tetos. Use `modelos/pedido-de-decisao.md`, com o
    padrão que vale se ele não responder, e siga com o resto.
 
 A ordem de trabalho:
 
 1. **O que pode causar dano a quem já instalou ou a terceiros.** Isolamento, autenticação,
-   controle legal, instalação e atualização.
+   controle legal, instalação e atualização. Entram aqui o efeito externo que pode sair duas vezes, o
+   incerto tratado como falha, o teto que não segura e a aprovação que não confere a ação (seção 19).
 2. **O que afirma mais do que faz.** Documento que promete cobertura inexistente, cerca mais
    fraca que o texto. Corrigir o texto é uma correção válida, e costuma ser a primeira.
 3. **Cercas e jobs de CI que faltam.**
 4. **Documentos que faltam.**
-5. **Itens de nível C,** se a condição já existe.
+5. **Itens de nível C,** se a condição já existe. Nas seções 16 a 20, nesta ordem: 19 (o efeito), 16 (a
+   execução e os níveis), 17 (só com mais de um agente), 20 (a prova) e 18 (só com outro produto do
+   outro lado). Interoperar por cima de efeito que se perde multiplica o erro por dois produtos.
 
 Regras do trabalho:
 

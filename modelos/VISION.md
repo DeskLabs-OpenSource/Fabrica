@@ -56,7 +56,8 @@ Cada parte da frase tem uma peça correspondente no código:
 ## Relação com <produto irmão>
 
 <O que cada um faz. O que compartilham (criador, doutrina, fábrica) e o que não (banco,
-instalação, dependência).>
+instalação, dependência de execução: cada um sobe e trabalha sem o outro). Se conversam, diga o que se
+perde quando o outro some, e aponte para `docs/autonomia/INTEROPERABILITY.md`.>
 
 ## O que seria fracasso
 

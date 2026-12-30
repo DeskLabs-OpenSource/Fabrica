@@ -5,6 +5,10 @@
 > depender da presença diária do dono. Este capítulo diz que papéis existem, como o trabalho
 > circula, o que nunca sai da mão do dono e o que vigia a própria equipe.
 
+Os agentes daqui mexem no repositório. Os que atendem quem usa o produto são outro assunto, com outra
+credencial e outro orçamento: capítulos [15](15-autonomia-do-produto.md) e
+[16](16-orquestracao-de-agentes.md).
+
 ## Estado deste capítulo
 
 A parte de manutenção (contribuições, comunidade, divulgação, instalação) vem de uma equipe que

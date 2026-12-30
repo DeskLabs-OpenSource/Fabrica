@@ -73,7 +73,8 @@ uma consulta em laço curto consumia recursos com o sistema parado.
 
 Confira na fonte, com data:
 
-- a licença permite redistribuir e revender;
+- a licença permite redistribuir e revender, e é a da construção que você distribui: um codificador
+  opcional pode mudar a do pacote inteiro;
 - instalar por conta própria não exige chave presa a domínio nem versão paga;
 - o projeto recebeu mudanças recentemente e não avisa que está instável.
 
@@ -107,6 +108,22 @@ prová-la de novo no lugar novo.
 **Não provado:** a segunda saída (construir a peça sozinha antes) ainda não foi exercitada em
 nenhuma fundação. Está aqui por ser o complemento lógico da primeira.
 
+## Quando o domínio tem trabalho pesado
+
+*Classe: experimental. Nenhum produto da família passou por isto: a primeira fundação de um domínio com
+arquivo grande ou processamento longo confirma ou corrige.*
+
+Domínio de vídeo, imagem ou grande volume de documento faz três perguntas que os critérios acima não
+fazem:
+
+- **O que não cabe numa VPS sem GPU?** Meça numa do tamanho que o parceiro vende. O que não couber vai
+  para um provedor, que entra por tela, com custo visível e teto. O produto sobe sem ele, e diz o que
+  falta ligar.
+- **Onde mora o arquivo grande?** No disco da instalação, com cota, prazo de guarda e aviso antes de
+  encher. O banco guarda a referência, e não o arquivo. O backup diz se leva os arquivos.
+- **O trabalho longo sobrevive a uma queda?** Ele é um fluxo com passos, e cada passo tem recibo
+  (capítulo 18). Pedido a provedor que cobra é efeito externo, mesmo que o resultado seja só um arquivo.
+
 ## O ponto de partida, quando o domínio não pede outra coisa
 
 É a stack do segundo produto. Ela não é obrigatória; é a que já tem as mecânicas da Fábrica
@@ -119,7 +136,7 @@ funcionando, e por isso é a mais barata de adotar.
 | Fila | A notificação do próprio banco | O volume medido passar do que o banco aguenta |
 | Painel | Um framework web com tela e API no mesmo processo | O produto não tiver tela de operador (raro) |
 | Borda | Um proxy que emite certificado sozinho | A VPS já tiver um proxy; o instalador detecta |
-| Empacotamento | Imagens publicadas pelo CI, orquestradas num arquivo de composição | Nunca construir na máquina do cliente (capítulo 12). A referência ainda não cumpre isto |
+| Empacotamento | Imagens publicadas pelo CI, orquestradas num arquivo de composição | Nunca construir na máquina do cliente (capítulo 12) |
 | Organização do código | Pacotes separados só quando cada um tem dois consumidores no primeiro dia | — |
 
 ## O que não muda com a stack

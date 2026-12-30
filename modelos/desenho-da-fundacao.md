@@ -2,7 +2,7 @@
 
 > Data: <AAAA-MM-DD>. Estado: <rascunho | aprovado pelo dono>.
 > **[dono]** marca o que o dono decidiu. **[construtor]** marca o que quem escreveu decidiu e
-> pode ser revisto.
+> pode ser revisto. **[provisório]** marca o que é do dono e ele ainda não respondeu.
 
 ## Intenção
 
@@ -18,9 +18,12 @@
 
 1. **Parceiro de distribuição:** <quem, e onde aparece>
 2. **Casa:** <organização, repositório, licença>
-3. **Fronteira:** <relação com cada produto irmão>
-4. **<A peça central da stack>:** <escolha>
-5. **O que nasce desligado:** <capacidades de risco e a condição para ligar>
+3. **Caminho central:** <uma demanda, do começo ao desfecho registrado>
+4. **Fronteira:** <relação com cada produto irmão, e com quais conversa, se algum>
+5. **<A peça central da stack>:** <escolha>
+6. **O que nasce desligado:** <capacidades de risco e a condição para ligar>
+7. **Autonomia:** <o que nunca faz sozinho, o que pede aprovação e a quem, tetos, o que é dano>. O
+   detalhe está em `docs/autonomia/AUTONOMY.md`. <Ou: nenhum agente causa efeito sozinho, porque...>
 
 ## Objetivos da fundação
 
@@ -64,10 +67,15 @@ Regras de forma:
 
 <Onde estão os formatos exatos entre as peças: tabelas, interfaces, eventos, rotas, variáveis.>
 
+**Efeitos que saem do banco:** <lista. Cada um tem linha em `docs/autonomia/FAILURE-MODES.md`>
+
+**Outros produtos:** <nenhum | quais, e por que o caminho central funciona sem eles>
+
 ## Erros que esta fundação fecha
 
-<Uma linha por lição de `licoes.md` que se aplica a este produto. Lição que não se aplica é
-dita, com o motivo.>
+<A única tabela de lições do produto. Uma linha por lição de `licoes.md` que se aplica à fase atual; a
+tabela cresce quando a fase muda. O resto vai por grupo, numa linha só, com o motivo: "N, site: fica para
+a fase 10".>
 
 | Lição | Regra aqui | O que cobra (caminho), ou "ainda não cobrado" |
 |---|---|---|

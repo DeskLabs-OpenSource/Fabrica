@@ -15,6 +15,8 @@
 
 ### Se ninguém responder em <N> dias, vale: <opção>
 
+<Ou, se é só do dono: "vale <opção> como [provisório], até a fatia vertical".>
+
 ### Não medido
 
 <O que quem escreveu não conferiu, e que poderia mudar a recomendação.>
@@ -28,4 +30,6 @@ Regras do pedido:
   trabalho segue.
 - O padrão é o caminho reversível. Se nenhuma opção é reversível, o prazo não corre: o pedido
   espera a resposta, e diz isso.
+- O que é só do dono (recorte, parceiro, licença, fronteira, tetos) não se decide por silêncio. Na
+  fundação, o padrão vale na hora como **[provisório]**, até a fatia vertical (capítulo 00 da Fábrica).
 - "Não medido" não fica vazio por omissão. Se tudo foi conferido, diga o que e como.

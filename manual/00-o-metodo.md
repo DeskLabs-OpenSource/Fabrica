@@ -1,7 +1,7 @@
 # 00. O método
 
 > Uma fundação tem dez fases. Cada uma termina num portão: um artefato que existe e pode ser
-> conferido. Não se passa de fase com o portão aberto.
+> conferido. Não se passa de fase com o portão aberto, salvo com padrão provisório.
 
 ## Por que em fases
 
@@ -33,6 +33,16 @@ seguido, corrigida pelo que ele pagou por não seguir. Onde ele saiu da ordem, e
 | 8. Instalação real | Instalar numa VPS, como um usuário faria | Instalação funcionando, com evidência |
 | 9. O dono usa | O dono tenta fazer o que o produto promete | O que ele não conseguiu, escrito |
 | 10. Publicação e devolução | O repositório vai a público, e o que se aprendeu volta para a Fábrica | Lista de publicação cumprida; lições em `licoes.md` |
+
+**Quando o dono não responde,** o portão que depende dele fica **aberto com padrão provisório.** O
+construtor escreve o pedido de decisão e escolhe como padrão a opção mais reversível. *Classe:
+experimental: cai se o dono, ao voltar, mandar refazer a fatia mais vezes do que a aproveita.*
+
+- **O padrão vale na hora,** sem esperar prazo, e só para o que fica na máquina e se desfaz.
+- **Avança-se até o portão da fatia vertical** (fase 5), e não além. Sem publicar, gastar, contratar nem
+  falar com terceiros.
+- **Silêncio não vira decisão do dono,** nem depois do prazo. O que se apoia no padrão fica marcado
+  **[provisório]** até ele responder. Se ele discordar, refaz-se a partir da fase afetada.
 
 ### 1. Entradas do dono
 
@@ -79,7 +89,9 @@ Regras dos relatórios:
 
 Primeiro as decisões. O construtor apresenta ao dono as que dependem da evidência, cada uma com
 opções, custo e recomendação: a fronteira com os irmãos, a peça central da stack, o que nasce
-desligado, e as que o domínio pedir. No segundo produto foram cinco.
+desligado, e as que o domínio pedir. No segundo produto foram cinco. Se um agente do produto vai
+agir sem uma pessoa em cada passo, entram as cinco decisões do capítulo 15; se o produto conversa com
+outro, as três do capítulo 17.
 
 Depois o documento, no formato de
 [`modelos/desenho-da-fundacao.md`](../modelos/desenho-da-fundacao.md). As seções que não podem
@@ -91,7 +103,8 @@ faltar:
 - **Fora do escopo**: o que fica para depois.
 - **Antiobjetivos**: o que seria um fracasso mesmo funcionando.
 - **Arquitetura** e **regras de forma** (capítulo 05).
-- **Erros que esta fundação fecha**: uma linha por lição de `licoes.md`.
+- **Erros que esta fundação fecha**: uma linha por lição de `licoes.md` que se aplica à fase atual, e o
+  resto por grupo, com um motivo.
 
 Três cuidados, os três pagos no segundo produto:
 
@@ -109,7 +122,8 @@ Os antiobjetivos são a seção que mais orienta. Eles viram teste e critério d
 
 Quando várias peças vão ser construídas ao mesmo tempo, os formatos entre elas (tabelas,
 interfaces, eventos, rotas, variáveis) são escritos antes, num lugar só. Quem muda um contrato
-muda ali primeiro.
+muda ali primeiro. Os estados de execução, a definição de cada agente e o mapa de falhas também são
+contratos (capítulos 15, 16 e 18), e o que atravessa para outro produto segue o capítulo 17.
 
 **Limite conhecido:** contrato escrito não basta. No segundo produto os contratos existiam e os
 defeitos graves ficaram exatamente na emenda entre as peças. É para isso que existe a fase 6.
@@ -119,6 +133,11 @@ defeitos graves ficaram exatamente na emenda entre as peças. É para isso que e
 A fábrica entra no primeiro commit: o documento de autoridade para assistentes de código, as
 cercas, o CI, o instalador, a varredura de segredo, o arquivo de créditos. Uma regra que entra
 tarde encontra código que já a viola, e vira uma lista de exceções.
+
+**Primeiro, a fatia vertical:** uma demanda só, da entrada ao desfecho registrado, com o mínimo de cada
+peça que ela atravessa e em modo simulado. Tem portão próprio: um comando a roda sem credencial, e ela
+chega ao fim mesmo com o processo morto no meio. Se a demanda pede aprovação ou gasta, a licença e o teto
+fazem parte da fatia. O resto da construção vem depois dela.
 
 **Construção em paralelo, com vários agentes.** O que funcionou:
 
@@ -193,10 +212,13 @@ capítulo 11.
 
 **O que ainda não foi provado em nenhum produto,** e é o que esta fase pede:
 
-- a instalação num servidor recém-criado. A do segundo produto foi numa máquina de teste
-  compartilhada, com outros sistemas e um proxy já ocupando as portas;
-- o caminho com perguntas no terminal. Rodou-se o modo sem perguntas;
-- uma atualização entre duas versões publicadas.
+- a instalação num servidor recém-criado, pela linha única e sem intervenção. A primeira do segundo
+  produto foi numa máquina de teste compartilhada. A feita depois, numa VPS dedicada, parou no
+  primeiro passo e só terminou com uma opção forçada e um serviço ligado à mão;
+- o caminho com perguntas no terminal. Rodou-se o modo sem perguntas.
+
+A atualização entre duas versões publicadas saiu desta lista: o segundo produto a exercitou logo depois
+de publicar, inclusive pelo botão da tela (lição E24).
 
 **O que o segundo produto pagou por inverter a ordem:** o repositório foi publicado antes desta
 fase, e o defeito ficou no ar até ser corrigido. A publicação é a fase 10.
@@ -219,7 +241,7 @@ como criar uma conta nem como incluir a equipe.
 
 **A auditoria.** O produto é medido contra [`conformidade.md`](../conformidade.md). Item de
 fundação não conforme impede a publicação, a não ser que vire uma decisão registrada ou que o
-dono aceite, por escrito, publicar com ele aberto.
+dono aceite, por escrito, publicar com ele aberto. Item experimental é medido e devolvido, e não impede.
 
 **Antes do primeiro envio ao repositório público:**
 

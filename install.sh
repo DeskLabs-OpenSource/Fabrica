@@ -6,6 +6,9 @@
 #   bash install.sh --fonte .     usa esta pasta em vez de baixar (para quem edita a Fábrica)
 #   bash install.sh --remover     desfaz as ligações (não apaga a cópia)
 #
+# Sai com 0 só se a cópia contém a versão publicada e todas as skills apontam para ela. Se não conseguiu
+# atualizar, mantém o que havia, diz VERSÃO ANTIGA e sai com 1.
+#
 # Variáveis: FABRICA_HOME (onde fica a cópia; padrão ~/.desklabs/fabrica), FABRICA_REPO_URL.
 #
 # Tudo fica dentro de principal(), chamada na última linha: se o download pelo cano vier
@@ -37,7 +40,7 @@ principal() {
   done
 
   # As pastas globais de skills: Claude Code; Codex, Cursor e OpenCode; Antigravity.
-  local dest alvo origem raiz ligadas=0 algum=0
+  local dest alvo origem raiz ligadas=0 algum=0 atrasada=0 puladas=0
 
   if [ "$acao" = "remover" ]; then
     for dest in "$HOME/.claude/skills" "$HOME/.agents/skills" "$HOME/.gemini/config/skills"; do
@@ -57,10 +60,10 @@ principal() {
   else
     command -v git >/dev/null 2>&1 || { echo "Preciso do git instalado para baixar a Fábrica." >&2; exit 1; }
     if [ -d "$casa/.git" ]; then
-      # Só avança; nunca descarta mudança local de quem editou a cópia.
-      if ! git -C "$casa" pull --ff-only --quiet; then
-        echo "AVISO: não consegui atualizar $casa (há mudança local ou falta rede)." >&2
-        echo "       Sigo com a versão que está lá, que pode estar atrasada." >&2
+      # Só avança; nunca descarta mudança local de quem editou a cópia. A conferência é contra a ponta
+      # publicada, e não contra o ramo em que a cópia está: avançar num ramo parado não é atualizar.
+      if ! { git -C "$casa" fetch --quiet origin HEAD && git -C "$casa" merge --ff-only --quiet FETCH_HEAD; }; then
+        atrasada=1
       fi
     elif [ -e "$casa" ]; then
       echo "$casa existe e não é uma cópia da Fábrica. Mova a pasta ou defina FABRICA_HOME." >&2; exit 1
@@ -89,7 +92,7 @@ principal() {
       alvo="$dest/$(basename "$origem")"
       if [ -e "$alvo" ] || [ -L "$alvo" ]; then
         if eh_nossa "$alvo"; then rm "$alvo"
-        else echo "pulei $alvo: já existe e não foi este script que criou" >&2; continue
+        else echo "pulei $alvo: já existe e não foi este script que criou" >&2; puladas=1; continue
         fi
       fi
       ln -s "$origem" "$alvo"
@@ -102,6 +105,25 @@ principal() {
 
   echo
   echo "Fábrica em: $raiz"
+  # O fim diz em que versão a cópia ficou. Versão antiga nunca sai como sucesso.
+  if [ -z "$fonte" ]; then
+    local versao
+    versao="$(git -C "$casa" log -1 --format='%h, de %cs')"
+    if [ "$atrasada" -eq 1 ]; then
+      echo "VERSÃO ANTIGA: não consegui atualizar, e a cópia continua em $versao. O motivo está na mensagem do git, acima:" >&2
+      echo "  falta de rede, ou mudança local em $casa. Nada seu foi apagado." >&2
+      echo "  Guarde a sua mudança noutro lugar e rode de novo, ou use a cópia sabendo que é antiga." >&2
+    else
+      echo "ATUALIZADA: $versao"
+      if [ -n "$(git -C "$casa" status --porcelain; git -C "$casa" log --oneline FETCH_HEAD..HEAD 2>/dev/null)" ]; then
+        echo "  Há mudança local na cópia, e ela foi mantida: o que o assistente lê não é só o publicado."
+      fi
+    fi
+  fi
+  if [ "$puladas" -eq 1 ]; then
+    echo "INCOMPLETA: há uma skill que não é ligação para esta cópia, citada acima. É ela que o assistente vai ler." >&2
+  fi
+  [ "$atrasada" -eq 0 ] && [ "$puladas" -eq 0 ] || exit 1
   echo "Abra uma sessão NOVA do seu assistente de código e diga, por exemplo:"
   echo "  \"Usa a Fábrica para fundar um produto: <a sua ideia>\""
 }
