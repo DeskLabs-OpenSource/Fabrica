@@ -71,7 +71,7 @@ nomes de tabela são livres.
 |---|---|---|
 | **Execução** | Objetivo, agente e versão, `state`, `outcome`, próximo passo e hora de acordar, tentativas e máximo, token e prazo da reserva, até quando a batida renova, prazo da execução, pedido de cancelamento, chave da demanda, `correlation_id`, `causation_id` | Duas com a mesma chave da demanda; aberta, fora de `working`, sem hora de acordar; em `working` sem reserva; sair de terminal; `completed` com `outcome` em `unknown` |
 | **Passo** | Execução, nome do passo, resultado | O mesmo passo gravado duas vezes |
-| **Efeito** | Operação (execução e passo), chave, alvo, corpo e resumo dele, `expires_at`, `outcome` (nasce `unknown`), prazo da tentativa em curso, quantas tentativas estão sem resposta (soma antes de chamar; só a resposta daquela tentativa a desconta), recibo, como se soube | Dois efeitos para a mesma operação; mudar o que já é `applied` ou `not_applied` |
+| **Efeito** | Operação (execução e passo), chave, alvo, corpo e resumo dele, `expires_at`, `outcome` (nasce `unknown`), prazo da tentativa em curso, quantas tentativas estão sem resposta (soma antes de chamar; só a resposta daquela tentativa, ou a prova de que ela não saiu, a desconta), recibo, como se soube | Dois efeitos para a mesma operação; mudar o que já é `applied` ou `not_applied` |
 | **Aprovação** | Ação, conteúdo inteiro e resumo dele, quem pediu, prazo, `state`, quem decidiu, quando e por quê, `consumed_at` | Mudar o conteúdo; decidir duas vezes; consumir a que não está `approved`, ou a já consumida |
 | **Orçamento** | Unidade, alcance (a execução, ou a janela somada), limite, reservado, gasto | Reservar acima do limite |
 | **Reserva de orçamento** | Orçamento, operação, valor, estado: reservada, acertada com o custo real, devolvida | Duas para a mesma operação no mesmo orçamento |
@@ -116,7 +116,8 @@ quem ligou que não tinha conseguido (lição S1).
 
 1. **Consultar** o recibo ou o estado no outro lado. Não achar o recibo vale para aquele instante, e só
    se o receptor declarar que a ausência é prova: o primeiro pedido ainda pode estar a caminho. A
-   ausência autoriza repetir com a **mesma** chave. Só vira `not_applied` definitivo, que libera chave
+   ausência autoriza repetir com a **mesma** chave, se o receptor a respeita; se não respeita, espera-se
+   vencer o `expires_at` e consulta-se de novo, ou vai para uma pessoa. A ausência só vira `not_applied` definitivo, que libera chave
    nova, em dois casos: venceu o `expires_at` que foi no pedido e uma nova consulta também não achou; ou
    nenhuma tentativa ficou sem resposta. Chave nova é operação nova: outro nome de passo na mesma execução,
    com licença e reserva próprias.
@@ -208,8 +209,9 @@ S8). E uma tarefa que só esperava a hora certa gastava as tentativas esperando,
 falhado (lição S9).
 
 - Reservar soma um, e quem reserva confere o máximo.
-- Adiar é um desfecho próprio: devolve a tentativa e marca a hora. Espera por saldo, por janela ou
-  por pessoa é adiar.
+- Adiar é um desfecho próprio: devolve a tentativa e marca a hora. Espera por janela ou por
+  pessoa é adiar. Falta de saldo só é adiar quando o teto é de uma janela que renova antes do prazo da
+  execução; fora disso, encerra (capítulo 15).
 - Recuo cresce entre tentativas, com teto e variação.
 - Erro que não vai mudar é falha de vez, na primeira.
 - A regra é uma só em todas as filas. No primeiro produto, o mesmo número máximo dava contagens
@@ -336,7 +338,7 @@ tipos do piso são experimentais.*
 ## O que este capítulo não resolve
 
 - **Efeito que compromete, em receptor sem chave nem consulta.** Aí não há como garantir "uma vez".
-  Faz-se uma tentativa só: o efeito pode faltar, e a dúvida vai para uma pessoa. Se repetir é aceitável, o
+  Depois que um pedido pode ter saído, não se repete: o efeito pode faltar, e a dúvida vai para uma pessoa. Se repetir é aceitável, o
   efeito é do outro tipo do piso, com o porquê escrito.
 - **Desfazer.** Compensar um efeito é outro efeito, com chave, recibo e, às vezes, aprovação. Nenhum
   produto tem isso como peça geral.

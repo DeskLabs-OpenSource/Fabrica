@@ -141,7 +141,8 @@ aqui sem mudança. O que a fronteira acrescenta:
 - **Honrar a chave é por operação, e é declarado.** Ter o mecanismo no produto não prova que cada
   ferramenta passa por ele. Num par que não declara, a repetição não acontece sozinha.
 - **Não encontrar o recibo só prova alguma coisa se o outro lado disser que prova,** e só para aquele
-  instante. No Protocol é o campo `absence_is_proof`. Com ele, repete-se com a mesma chave; para dar o
+  instante. No Protocol é o campo `absence_is_proof`. Com ele, repete-se com a mesma chave, se a
+  operação a honra; para dar o
   efeito por não aplicado, vale o que está no capítulo 18, regra 2.
 - **O desfecho se lê no recibo, em `state` e `outcome`,** e nunca no código HTTP. O corpo que saiu
   fica guardado para a repetição ser idêntica: remontá-lo do banco pode produzir outro.
@@ -274,7 +275,7 @@ Quem não alcança o repositório usa estas formas, escreve os próprios testes 
 |---|---|
 | Contexto, em `_meta["desklabs.protocol/context"]` | `protocol_version`, `idempotency_key`, `correlation_id`, `causation_id?`, `hop`, `expires_at?`, `actor` (`product`, `installation_id`, `agent?`, `execution_id?`), `budget?` (`unit`, `limit`) |
 | Recibo, em `_meta["desklabs.protocol/receipt"]` do resultado | `protocol_version`, `receipt_id`, `idempotency_key`, `correlation_id`, `state`, `outcome`, `deduplicated`, `occurred_at`, `execution_id?`, `resource?` (`type`, `id`), `approval?`, `error?` |
-| Consulta do recibo, `desklabs_get_receipt` | Recebe `idempotency_key`; devolve `found`, `receipt?`, `absence_is_proof`. A ausência vale para o instante da consulta: autoriza repetir com a mesma chave, e só vira `not_applied` depois de vencido o `expires_at` enviado e feita nova consulta, ou se nenhuma tentativa ficou sem resposta |
+| Consulta do recibo, `desklabs_get_receipt` | Recebe `idempotency_key`; devolve `found`, `receipt?`, `absence_is_proof`. A ausência vale para o instante da consulta: autoriza repetir com a mesma chave, se a operação a honra, e só vira `not_applied` depois de vencido o `expires_at` enviado e feita nova consulta, ou se nenhuma tentativa ficou sem resposta |
 | Manifesto, `desklabs_get_manifest` | `protocol` (`version`, `compatible`, `profiles`), `product`, `installation_id`, `link` (`id`, `granted`, `expires_at?`), `capabilities`, `limits` (`max_hop`) |
 | Capacidade, dentro do manifesto | `name`, `kind` (`action`, `query`, `event`), `version`, `tool?` (o nome da ferramenta MCP) ou `event_type?`, `input_schema?`, `cost?`. Se age, também `effect`, `idempotency` (`honored`, `ttl_seconds?`) e `requires_approval` |
 | Evento, em CloudEvents JSON | `specversion`, `id`, `source`, `type`, `time`, `datacontenttype`, `dataschema`, `correlationid`, `hop`, `data`, `subject?`, `causationid?`, `traceparent?`. O consumidor descarta a repetição por `source` e `id`, e guarda antes de responder sucesso |

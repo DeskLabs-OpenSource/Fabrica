@@ -24,7 +24,7 @@
 | Consulta não acha o recibo, com o primeiro pedido ainda a caminho | | `unknown` | <repete com a mesma chave> | | |
 | Pedido repetido com a mesma chave | | <o do primeiro> | | | |
 | Mesma chave, corpo diferente | | <o do primeiro não muda> | | | |
-| Destino sem chave nem consulta, e a resposta se perde | | `unknown` | <uma tentativa só; pendência para uma pessoa> | | |
+| Destino sem chave nem consulta, e a resposta se perde | | `unknown` | <não se repete depois que pode ter saído; pendência para uma pessoa> | | |
 | Execução cancelada, ou prazo vencido, com o efeito em `unknown` | | <consulta uma vez; sem prova, `unknown`> | | | |
 | Outro lado fora do ar por horas | | | | | |
 
