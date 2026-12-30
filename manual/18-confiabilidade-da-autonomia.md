@@ -71,7 +71,7 @@ nomes de tabela são livres.
 |---|---|---|
 | **Execução** | Objetivo, agente e versão, `state`, `outcome`, próximo passo e hora de acordar, tentativas e máximo, token e prazo da reserva, até quando a batida renova, prazo da execução, pedido de cancelamento, chave da demanda, `correlation_id`, `causation_id` | Duas com a mesma chave da demanda; aberta, fora de `working`, sem hora de acordar; em `working` sem reserva; sair de terminal; `completed` com `outcome` em `unknown` |
 | **Passo** | Execução, nome do passo, resultado | O mesmo passo gravado duas vezes |
-| **Efeito** | Operação (execução e passo), chave, alvo, corpo e resumo dele, `expires_at`, `outcome` (nasce `unknown`), prazo da tentativa em curso, quantas tentativas estão sem resposta (soma antes de chamar; só a resposta daquela tentativa, ou a prova de que ela não saiu, a desconta), recibo, como se soube | Dois efeitos para a mesma operação; mudar o que já é `applied` ou `not_applied` |
+| **Efeito** | Operação (execução e passo), chave, alvo, corpo e resumo dele, `expires_at`, `outcome` (nasce `unknown`), prazo da tentativa em curso, quantas tentativas estão sem resposta (soma antes de chamar; só a desconta uma resposta clara daquela tentativa, `applied` ou `not_applied`, ou a prova de que ela não saiu; erro interno do outro lado, resposta fora da forma e "ainda em andamento" não descontam), recibo, como se soube | Dois efeitos para a mesma operação; mudar o que já é `applied` ou `not_applied` |
 | **Aprovação** | Ação, conteúdo inteiro e resumo dele, quem pediu, prazo, `state`, quem decidiu, quando e por quê, `consumed_at` | Mudar o conteúdo; decidir duas vezes; consumir a que não está `approved`, ou a já consumida |
 | **Orçamento** | Unidade, alcance (a execução, ou a janela somada), limite, reservado, gasto | Reservar acima do limite |
 | **Reserva de orçamento** | Orçamento, operação, valor, estado: reservada, acertada com o custo real, devolvida | Duas para a mesma operação no mesmo orçamento |
@@ -117,9 +117,11 @@ quem ligou que não tinha conseguido (lição S1).
 1. **Consultar** o recibo ou o estado no outro lado. Não achar o recibo vale para aquele instante, e só
    se o receptor declarar que a ausência é prova: o primeiro pedido ainda pode estar a caminho. A
    ausência autoriza repetir com a **mesma** chave, se o receptor a respeita; se não respeita, espera-se
-   vencer o `expires_at` e consulta-se de novo, ou vai para uma pessoa. A ausência só vira `not_applied` definitivo, que libera chave
+   vencer o `expires_at` e consulta-se de novo, ou vai para uma pessoa. Passada a validade da chave, contada
+   do primeiro envio, o recibo pode ter sido apagado: a ausência não prova mais nada, e vai para uma pessoa.
+   Dentro dela, a ausência só vira `not_applied` definitivo, que libera chave
    nova, em dois casos: venceu o `expires_at` que foi no pedido e uma nova consulta também não achou; ou
-   nenhuma tentativa ficou sem resposta. Chave nova é operação nova: outro nome de passo na mesma execução,
+   nenhuma tentativa ficou sem resposta clara. Chave nova é operação nova: outro nome de passo na mesma execução,
    com licença e reserva próprias.
 2. **Repetir com a mesma chave e o mesmo corpo,** num receptor que declara respeitá-la e dentro da
    validade dela.

@@ -179,9 +179,12 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
 - **Contratos.** `execution.state`: `submitted`, `working`, `input_required`, `completed`,
   `failed`, `canceled`, `rejected`. Os quatro últimos são terminais. O efeito no mundo é outro
   campo, `outcome`: `applied`, `not_applied`, `unknown`. *Classe: contrato.*
-- **O `outcome` da execução vem dos efeitos dela.** Aberta, fica vazio. No fim: `unknown` se algum efeito
-  que compromete (capítulo 18, "O piso") está assim; senão `applied` se algum está
-  assim; senão `unknown` se sobrou efeito incerto de outro tipo, sem abrir pendência; senão `not_applied`.
+- **O `outcome` da execução vem dos efeitos que o objetivo pede.** Chamada que só gasta, como a do modelo,
+  conta no orçamento e não aqui (capítulo 18, "O piso"). Aberta, fica vazio. No fim: `unknown` se algum
+  efeito que compromete está assim; senão `applied` se algum está assim; senão `unknown` se sobrou efeito
+  incerto que pode se repetir; senão `not_applied`. Esse último incerto não abre pendência por si; se a
+  execução terminar em `failed`, vale a da falha.
+- **O passo de um efeito que pode se repetir fecha quando as repetições acabam,** mesmo incerto.
   A reconciliação ainda corrige o `outcome` de execução terminada, e só ele (lição S13).
 - **Como cada encerramento fica.** O `outcome` é sempre o que de fato saiu; efeito que compromete e
   ficou `unknown` abre pendência em qualquer linha. *Classe: contrato.*
@@ -190,7 +193,7 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
 |---|---|---|---|
 | Objetivo cumprido | `completed` | `applied`; `not_applied` se não houve efeito fora do banco | Não |
 | Avaliou, e não havia o que fazer | `completed` | `not_applied` | Não |
-| Recusada antes de começar: sem permissão, sem saldo, pedido inválido | `rejected` | `not_applied` | Não: quem pediu recebe o motivo |
+| Recusada antes de começar: sem permissão, pedido inválido, sem saldo que renove antes do prazo da execução (capítulo 18, regra 8) | `rejected` | `not_applied` | Não: quem pediu recebe o motivo |
 | Cancelada por uma pessoa, ou aprovação negada sem outro caminho | `canceled` | O que já saiu | Não: a pessoa já sabe |
 | Encerrada por regra: aprovação vencida, recusas esgotadas, teto atingido depois de começar, mesmo antes do primeiro efeito (o que só adia está no capítulo 18, regra 8) | `canceled` | O que já saiu | Sim: ninguém decidiu isto |
 | Tentativas esgotadas, prazo da execução vencido ou erro sem conserto | `failed` | O que já saiu | Sim, na mesma transação |
@@ -206,7 +209,7 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
 | `working` | `input_required` | Espera uma aprovação, uma pessoa ou a próxima consulta de um efeito em `unknown`. A hora de acordar é o prazo da espera |
 | `input_required` | `working` | Chegou o que se esperava, ou o prazo venceu. Quem retoma lê a decisão e o relógio no banco, e só então age ou encerra. A volta soma tentativa, como toda reserva; esperar de novo a devolve |
 | `submitted`, `working` | `rejected` | Recusada na conferência de entrada, antes do primeiro passo. Teto atingido depois disso é `canceled` |
-| `working` | `completed` | Todos os passos fecharam, e o `outcome` não é `unknown`. Se o único efeito não teve resposta, o passo dele não fechou: repete-se, e no fim é `failed` |
+| `working` | `completed` | Todos os passos fecharam, e o `outcome` não é `unknown`. Com `unknown` é `failed` |
 | qualquer aberto | `canceled` | Uma pessoa cancelou, ou uma regra encerrou. Quem está em `working` para no próximo passo, e é ele que grava o fim |
 | qualquer aberto | `failed` | Tentativas esgotadas, prazo da execução vencido ou erro sem conserto |
 
@@ -434,7 +437,7 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
   que nasce desligado e não diz.
 - **Modos de falha.** Estouro em paralelo; proteção desligada por falta de orçamento; corte no meio
   de uma conversa sem aviso.
-- **Como implementar.** Capítulo 18, regra 13. Bater o teto encerra com motivo próprio e chama uma
+- **Como implementar.** Capítulo 18, regra 13. Salvo quando a regra 8 manda adiar, bater o teto encerra com motivo próprio e chama uma
   pessoa.
 - **Como verificar.** Teste com duas chamadas simultâneas e saldo para uma: uma é recusada.
 - **Critério de aceite.** A tela mostra limite, gasto e reservado, e a soma bate com o extrato.

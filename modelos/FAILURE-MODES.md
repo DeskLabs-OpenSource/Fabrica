@@ -21,7 +21,7 @@
 | Aplicado, e a resposta se perde | | `unknown` | | | |
 | Resposta fora da forma | | `unknown` | | | |
 | O processo morre depois de gravar a intenção | | `unknown` | | | |
-| Consulta não acha o recibo, com o primeiro pedido ainda a caminho | | `unknown` | <repete com a mesma chave> | | |
+| Consulta não acha o recibo, com o primeiro pedido ainda a caminho | | `unknown` | <se o destino respeita a chave, repete com a mesma; senão, espera vencer o `expires_at` e consulta de novo, ou pendência> | | |
 | Pedido repetido com a mesma chave | | <o do primeiro> | | | |
 | Mesma chave, corpo diferente | | <o do primeiro não muda> | | | |
 | Destino sem chave nem consulta, e a resposta se perde | | `unknown` | <não se repete depois que pode ter saído; pendência para uma pessoa> | | |

@@ -141,8 +141,8 @@ aqui sem mudança. O que a fronteira acrescenta:
 - **Honrar a chave é por operação, e é declarado.** Ter o mecanismo no produto não prova que cada
   ferramenta passa por ele. Num par que não declara, a repetição não acontece sozinha.
 - **Não encontrar o recibo só prova alguma coisa se o outro lado disser que prova,** e só para aquele
-  instante. No Protocol é o campo `absence_is_proof`. Com ele, repete-se com a mesma chave, se a
-  operação a honra; para dar o
+  instante. No Protocol é o campo `absence_is_proof`. Vale dentro da validade da
+  chave, contada do primeiro envio. Com ele, repete-se com a mesma chave, se a operação a honra; para dar o
   efeito por não aplicado, vale o que está no capítulo 18, regra 2.
 - **O desfecho se lê no recibo, em `state` e `outcome`,** e nunca no código HTTP. O corpo que saiu
   fica guardado para a repetição ser idêntica: remontá-lo do banco pode produzir outro.
