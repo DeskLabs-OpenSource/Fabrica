@@ -9,7 +9,8 @@
 
 As regras 1 a 10 nasceram de erro achado nos produtos. **Boa parte foi achada na leitura do código e
 não reproduzida**, e cada lição do grupo S diz qual. A 11 e a 13 são prática de um produto, e a 12 é
-contrato; parte das três ganhou erro de origem numa fundação de ensaio (lições S13, S14 e S16) e, a 12, também no segundo produto (S20). Nenhum produto cumpre as treze. As classes são as do
+contrato; parte das três ganhou erro de origem numa fundação de ensaio (lições S13, S14 e S16), e a 12,
+também no segundo produto (lição S20). Nenhum produto cumpre as treze. As classes são as do
 [capítulo 15](15-autonomia-do-produto.md).
 
 ## Decisões a registrar
