@@ -69,14 +69,18 @@ nomes de tabela são livres.
 
 | Registro | O que guarda | O que o banco recusa |
 |---|---|---|
-| **Execução** | Objetivo, agente e versão, `state`, `outcome`, próximo passo e hora de acordar, tentativas e máximo, token e prazo da reserva, até quando a batida renova, prazo da execução, pedido de cancelamento, chave da demanda, `correlation_id`, `causation_id` | Duas com a mesma chave da demanda; aberta sem hora de acordar; em `working` sem reserva; sair de terminal; `completed` com `outcome` em `unknown` |
+| **Execução** | Objetivo, agente e versão, `state`, `outcome`, próximo passo e hora de acordar, tentativas e máximo, token e prazo da reserva, até quando a batida renova, prazo da execução, pedido de cancelamento, chave da demanda, `correlation_id`, `causation_id` | Duas com a mesma chave da demanda; aberta, fora de `working`, sem hora de acordar; em `working` sem reserva; sair de terminal; `completed` com `outcome` em `unknown` |
 | **Passo** | Execução, nome do passo, resultado | O mesmo passo gravado duas vezes |
-| **Efeito** | Operação (execução e passo), chave, alvo, corpo e resumo dele, `expires_at`, `outcome` (nasce `unknown`), prazo da tentativa em curso, recibo, como se soube | Dois efeitos para a mesma operação; mudar o que já é `applied` |
+| **Efeito** | Operação (execução e passo), chave, alvo, corpo e resumo dele, `expires_at`, `outcome` (nasce `unknown`), prazo da tentativa em curso, recibo, como se soube | Dois efeitos para a mesma operação; mudar o que já é `applied` ou `not_applied` |
 | **Aprovação** | Ação, conteúdo inteiro e resumo dele, quem pediu, prazo, `state`, quem decidiu, quando e por quê, `consumed_at` | Mudar o conteúdo; decidir duas vezes; consumir a que não está `approved`, ou a já consumida |
 | **Orçamento** | Unidade, alcance (a execução, ou a janela somada), limite, reservado, gasto | Reservar acima do limite |
 | **Reserva de orçamento** | Orçamento, operação, valor, estado: reservada, acertada com o custo real, devolvida | Duas para a mesma operação no mesmo orçamento |
 | **Pendência** | Execução, motivo, dono, prazo, o que a pessoa resolveu | — |
 | **Evento** | O fato, a hora, o agente e a versão, `correlation_id`, `causation_id` | Alterar e apagar, para o papel da aplicação |
+
+A linha da execução pode guardar a própria reserva, sem tabela de tarefas, se roda um trabalho por vez e
+não é podada. O limite do orçamento se lê da configuração no ato de reservar, e não de uma cópia: a cópia
+ignora o teto que o operador acabou de baixar (lição S14).
 
 ## As regras
 
@@ -101,6 +105,9 @@ Depois que o pedido saiu, tudo o que não é uma resposta clara é `unknown`.
 | Confirmado | `applied` | Não |
 | Prazo vencido, conexão caída, erro interno do outro lado, resposta fora da forma | `unknown` | **Só pelas saídas abaixo** |
 
+Conexão recusada não encerra o efeito: enquanto se tenta de novo, ele segue aberto, com a mesma chave e a
+mesma licença. `not_applied` se grava na desistência.
+
 *O erro:* nos dois produtos, a mensagem cujo envio passou do prazo era tratada como não enviada. Num,
 a fila trocava a chave e tentava de novo; no outro, a rotina repetia sem chave, e o agente dizia a
 quem ligou que não tinha conseguido (lição S1).
@@ -111,10 +118,16 @@ quem ligou que não tinha conseguido (lição S1).
    se o receptor declarar que a ausência é prova: o primeiro pedido ainda pode estar a caminho. A
    ausência autoriza repetir com a **mesma** chave. Só vira `not_applied` definitivo, que libera chave
    nova, em dois casos: venceu o `expires_at` que foi no pedido e uma nova consulta também não achou; ou
-   nenhuma tentativa ficou sem resposta.
+   nenhuma tentativa ficou sem resposta. Chave nova é operação nova: outro nome de passo na mesma execução,
+   com licença e reserva próprias.
 2. **Repetir com a mesma chave e o mesmo corpo,** num receptor que declara respeitá-la e dentro da
    validade dela.
-3. **Uma pessoa.** Vira pendência, com o que conferir e onde.
+3. **Uma pessoa.** Vira pendência, com o que conferir e onde. O que ela conferiu grava o `outcome` do efeito
+   e acerta a verba, com quem e quando; fechar só a pendência deixa a reserva presa (lição S13).
+
+**Prazo e cancelamento não atropelam a dúvida.** Antes de obedecer a um dos dois, consulta-se uma vez o
+efeito incerto, venha o pedido de onde vier. Sem resposta, a execução encerra com `outcome` em `unknown` e
+pendência, e a reconciliação continua atrás dele (lição S13).
 
 Recusa ou conexão recusada na repetição de um pedido incerto não prova que o primeiro falhou: "horário
 ocupado" pode ser a própria marcação.
@@ -176,7 +189,8 @@ sem batida, um trabalho longo e saudável era dado por morto, e duas execuções
 pessoa (lição S7).
 
 - **Token** novo a cada reserva. Toda escrita final confere o token; quem perdeu a vez não escreve.
-- **Prazo** no banco, com o relógio do banco.
+- **Prazo** no banco, com o relógio do banco. A transação também tem prazo, configurado no banco: processo
+  congelado com a linha travada impede o recolhimento (lição S15).
 - **Batida** renova o prazo enquanto o trabalho anda, **com teto**. Processo vivo não é trabalho
   andando: sem teto, um trabalho travado segura a vez para sempre.
 - **Recolhimento contínuo.** Quem recolhe reserva vencida roda sempre, e não só quando o processo
@@ -257,6 +271,9 @@ regra geral dele é refazer ou dar por feito.*
   mesma ação. Chave nova, depois de `not_applied` provado, pede licença nova.
 - **Enquanto espera, a execução fica em `input_required`,** sem reserva e sem gastar tentativa, e acorda na
   decisão ou no prazo. Processo parado à espera de uma pessoa cai junto com a primeira queda.
+- **Quem decide tem o papel, e vê tudo.** O papel é conferido no mesmo comando que grava a decisão, e vale
+  também para quem resolve pendência. Caractere que não aparece na tela é mostrado pelo código dele: sem
+  isso, a pessoa aprova um texto e sai outro (lição S16).
 - **Sem resposta é não.** O operador só pode escolher outro padrão em aprovação interna de efeito
   reversível, e nunca no perfil `approvals`.
 - **Quem decide tem papel para isso,** e a decisão guarda quem, quando e o motivo da recusa.
@@ -293,15 +310,18 @@ tipos do piso são experimentais.*
 
 ## Como provar
 
-- **O substituto do outro lado falha de propósito** em três pontos: antes de aplicar, depois de
-  aplicar e sem responder, e respondendo fora da forma. Sem o segundo, o teste não vê o defeito mais
+- **O substituto do outro lado falha de propósito** em quatro pontos: antes de aplicar, depois de
+  aplicar e sem responder, respondendo fora da forma, e aplicando só depois da consulta. Sem o segundo, o teste não vê o defeito mais
   caro. É a lição K32: o substituto cumpre também o comportamento.
-- **O processo é morto, e não encerrado.** Encerrar com educação exercita outro caminho.
+- **O processo é morto, e não encerrado.** Encerrar com educação exercita outro caminho. Para parar num
+  ponto exato sem código de teste no produto, trave a tabela que o passo seguinte usa, ou segure a resposta
+  no substituto.
 - **O substituto vive fora do processo que se mata,** e grava o que aplicou num arquivo ou noutro processo.
   Se ele cai junto, a prova não distingue um efeito de nenhum.
 - **Conta-se no mundo de fora.** A pergunta é quantos compromissos existem, e não o que o banco diz.
 - **Banco real.** Reserva, exclusão e transação não se provam com substituto do banco.
-- **Relógio injetado** para prazo e recuo (lição D1).
+- **Relógio injetado** para prazo e recuo (lição D1). No banco, uma função de hora única, que a conexão de
+  teste desloca.
 
 ## Como saber que ficou pronto
 

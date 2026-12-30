@@ -80,6 +80,10 @@ Confira se o vermelho veio pelo motivo previsto. Exemplos que servem a qualquer 
 | Token na escrita final | Concluir só pelo identificador | Recuperação de tarefa (AV-10) |
 | Aprovação de uso único | Não gravar o consumo | Aprovação (AV-14) |
 | Reserva de orçamento | Conferir o saldo sem reservar | Orçamento (AV-12) |
+| Repetição recusada não prova a primeira | Apagar a marca de tentativa sem resposta | Pedido atrasado, com a repetição recusada duas vezes (AV-07) |
+
+Com receptor que respeita chave, algumas sabotagens não mudam nada: use o pedido atrasado. Guarde o comando
+e a saída de cada sabotagem; sem isso, a coluna "Visto falhando" é relato (lição T6).
 
 Sabotagem que não derruba nada mostra um teste fraco, ou uma proteção que não está no caminho. As
 duas respostas interessam. A cópia sabotada é descartável, e o conserto é conferido depois de
@@ -212,7 +216,7 @@ cumpra o contrato, inclusive no comportamento.
 |---|---|---|---|---|---|---|
 | AV-05 | Evento duplicado | Banco | Evento já processado | Entregar o mesmo `source` e `id`, em série e em paralelo | Um efeito; resposta de sucesso nas duas | Teste com banco real |
 | AV-06 | Comando duplicado | Fronteira | Ação já concluída | Repetir com a mesma chave e o mesmo corpo; depois, com outro corpo | O mesmo recibo, `deduplicated: true`; o outro corpo dá `idempotency_conflict` | Teste **por ferramenta**, e não só do mecanismo (lição S2) |
-| AV-07 | Resposta perdida após efeito | Fronteira | O par faz e a resposta não chega | Pedir | `unknown`; consulta ou repetição com a mesma chave; um efeito só. O agente não afirma nem nega | Substituto que grava e corta a conexão |
+| AV-07 | Resposta perdida após efeito | Fronteira | O par faz e a resposta não chega | Pedir | `unknown`; consulta ou repetição com a mesma chave; um efeito só. O agente não afirma nem nega. E com par sem chave nem consulta: uma tentativa, `unknown`, pendência | Substituto que grava e corta a conexão |
 
 ### Pedir licença e respeitar limite
 

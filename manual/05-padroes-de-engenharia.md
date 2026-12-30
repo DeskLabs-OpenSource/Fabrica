@@ -18,7 +18,7 @@ As seções, na ordem em que funcionaram no segundo produto:
 3. Mapa de pastas.
 4. Comandos.
 5. Convenções críticas, cada uma apontando para a cerca ou o teste que a cobra.
-6. Antipadrões, **cada um com o erro que o originou**.
+6. Antipadrões, **cada um com o erro que o originou**, aqui ou num produto irmão.
 7. Situação → skill.
 8. Definição de pronto, em duas listas.
 9. Regra final: não invente.
@@ -33,7 +33,7 @@ Estas valem em todo produto. O mecanismo muda com a stack; a regra não.
 | 2 | **Um arquivo por peça.** O que o produto tem em quantidade (ferramentas, rotinas, conectores, dicionários) é descoberto por pasta. Nenhuma lista central | C1 |
 | 3 | **Uma porta de acesso ao dado por organização** (capítulo 07) | B1 |
 | 4 | **Um ponto de escrita por entidade** | A6 |
-| 5 | **Fila por notificação.** Quem consome trabalho é acordado; não consulta em laço. Trabalho periódico por natureza (sondar, agendar) usa um agendador declarado, com intervalo configurável, e não uma tarefa que se reenfileira | A5, F4 |
+| 5 | **Fila por notificação.** Quem consome trabalho é acordado; não consulta em laço. Trabalho periódico por natureza (sondar, agendar) usa um agendador declarado, com intervalo configurável, e não uma tarefa que se reenfileira. Acompanhar trabalho que o outro lado já aceitou é outra coisa: hora de acordar gravada na execução, com recuo e prazo | A5, F4 |
 | 6 | **Configuração de operador tem tela.** Variável de ambiente só com padrão ou gerada pelo instalador | E1 |
 | 7 | **Tudo tem registro**, com vocabulário fechado, e o registro aparece na tela | F1 |
 | 8 | **Nenhum texto visível fora de dicionário** | capítulo 04 |

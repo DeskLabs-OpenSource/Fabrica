@@ -56,8 +56,9 @@ cloná-lo.
 **Baixe a referência,** só para leitura:
 
 ```bash
-git clone --depth 1 https://github.com/DeskLabs-OpenSource/DeskVoice.git "$HOME/.desklabs/referencia" 2>/dev/null \
-  || git -C "$HOME/.desklabs/referencia" pull --ff-only
+REF="${FABRICA_REFERENCIA:-$HOME/.desklabs/referencia}"
+git clone --depth 1 https://github.com/DeskLabs-OpenSource/DeskVoice.git "$REF" 2>/dev/null \
+  || git -C "$REF" pull --ff-only
 ```
 
 `referencia.md` diz onde está cada mecânica e, no fim, o que a referência ainda não cumpre e o
@@ -108,7 +109,7 @@ vivos depois dela. Cada um parte do modelo de mesmo nome em `modelos/`:
 | `FAILURE-MODES.md` | 4 | Há efeito fora do banco. Um que se pode repetir sem dano ocupa uma linha, e nada mais |
 | `INTEROPERABILITY.md` | 4 | Sempre. Sem par previsto, só o topo e a seção "Sem nenhum par" |
 | `CAPABILITIES.md` | 4 | O produto oferece algo a outro sistema |
-| `EVALUATIONS.md` | 4, só com o que é dano; os resultados entram da 5 em diante | O produto age sozinho |
+| `EVALUATIONS.md` | 4, com as trinta linhas. Na fatia, só as de dano têm resultado, e o resto diz "não exercitado" | O produto age sozinho |
 
 Levantamento que contém fala de pessoas reais (comentários, mensagens de comunidade) não entra
 no repositório. Fica numa pasta `_privado/` listada no `.gitignore`, e o relatório público leva
@@ -202,7 +203,8 @@ entra por um dos quatro motivos do capítulo 16, e trabalho com caminho conhecid
 
 **A peça de risco vem antes do desenho fechado** (capítulo 03). Se ela nunca rodou num produto irmão,
 construa-a sozinha, no menor tamanho, e rode-a numa VPS. Sem VPS ou credencial, faça um pedido de
-decisão, deixe o desenho em rascunho e siga com o que não depende dela.
+decisão, deixe o desenho em rascunho e siga com o que não depende dela. A fatia vertical com substituto não
+depende.
 
 Depois escreva `docs/fundacao/desenho.md` a partir de `modelos/desenho-da-fundacao.md`. Marque
 com **[dono]** só o que o dono decidiu de fato, e com **[construtor]** todo o resto.
@@ -238,8 +240,9 @@ linha no `FAILURE-MODES.md`, com o tipo.
 Na ordem:
 
 1. O documento de autoridade (`modelos/AGENTS-do-produto.md`), os arquivos de contribuição, as
-   doutrinas (as herdadas e as do domínio, capítulo 09), as cercas de toda fundação
-   (capítulo 05) e a varredura de segredo. Tudo isso antes da primeira linha de produto.
+   doutrinas (as herdadas e as do domínio, capítulo 09) e as cercas de toda fundação
+   (capítulo 05) cuja peça já existe, e a varredura de segredo. Tudo isso antes da primeira linha de
+   produto. As outras entram no mesmo commit da peça que guardam, e a ausência fica registrada.
 2. O núcleo: banco, porta única por organização, registro de eventos, fila. A fila nasce com reserva,
    prazo e limite de tentativas, e a execução, com `correlation_id` (capítulo 18). Remendar isso depois
    é refazer a fila.
@@ -261,7 +264,8 @@ Na ordem:
 **Os passos 1 a 3 são a fatia vertical:** uma demanda só, da entrada ao desfecho registrado, com o mínimo
 de cada peça que ela atravessa. Ficam fora o painel, o design system, o instalador, o segundo agente e o
 par. É também onde se para com padrão provisório. Sem painel, a aprovação entra por um comando, que mostra o
-conteúdo inteiro e grava a decisão no banco, como a tela fará depois.
+conteúdo inteiro, pede o começo do resumo que a pessoa viu e grava a decisão no banco, como a tela fará depois.
+Pessoa e papel ficam numa tabela mínima; a falta de autenticação vai para `nao-exercitado.md`.
 
 **Portão da fatia vertical:** um comando a roda sem credencial, com a saída lida. Ela termina no desfecho
 certo também com o processo morto no meio e, se há efeito que compromete, com a resposta perdida depois
@@ -273,7 +277,8 @@ Se construir em paralelo: territórios de arquivos que não se sobrepõem, só v
 quem implementa não verifica.
 
 Revisão de segurança a cada commit: use a revisão de segurança do seu assistente, se ele tem
-uma, ou dispare um agente só para isso com a diferença do commit. No segundo achado sobre a
+uma, ou dispare um agente só para isso com a diferença do commit. Sem subagente nem outra sessão, a fatia
+fecha como não revisada, em `nao-exercitado.md`. No segundo achado sobre a
 mesma peça, pare de remendar e escreva um registro de decisão.
 
 Mantenha `docs/fundacao/nao-exercitado.md`: tudo o que está configurado e ainda não rodou de

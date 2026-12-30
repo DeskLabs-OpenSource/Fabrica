@@ -179,6 +179,9 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
 - **Contratos.** `execution.state`: `submitted`, `working`, `input_required`, `completed`,
   `failed`, `canceled`, `rejected`. Os quatro últimos são terminais. O efeito no mundo é outro
   campo, `outcome`: `applied`, `not_applied`, `unknown`. *Classe: contrato.*
+- **O `outcome` da execução vem dos efeitos dela.** Aberta, fica vazio. No fim: `unknown` se algum efeito
+  está assim; senão `applied` se algum está; senão `not_applied`. A reconciliação ainda corrige o `outcome`
+  de execução terminada, e só ele (lição S13).
 - **Como cada encerramento fica.** O `outcome` é sempre o que de fato saiu; efeito que compromete e
   ficou `unknown` abre pendência em qualquer linha. *Classe: contrato.*
 
@@ -188,7 +191,7 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
 | Avaliou, e não havia o que fazer | `completed` | `not_applied` | Não |
 | Recusada antes de começar: sem permissão, sem saldo, pedido inválido | `rejected` | `not_applied` | Não: quem pediu recebe o motivo |
 | Cancelada por uma pessoa, ou aprovação negada sem outro caminho | `canceled` | O que já saiu | Não: a pessoa já sabe |
-| Encerrada por regra: aprovação vencida, recusas esgotadas, teto atingido | `canceled` | O que já saiu | Sim: ninguém decidiu isto |
+| Encerrada por regra: aprovação vencida, recusas esgotadas, teto atingido depois de começar, mesmo antes do primeiro efeito | `canceled` | O que já saiu | Sim: ninguém decidiu isto |
 | Tentativas esgotadas, prazo da execução vencido ou erro sem conserto | `failed` | O que já saiu | Sim, na mesma transação |
 
 - **As transições permitidas.** O que não está na tabela é recusado pelo banco. *Classe: experimental: a
@@ -200,7 +203,7 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
 | `submitted` | `working` | Um executor reserva, e a tentativa conta |
 | `working` | `submitted` | Falhou com conserto (com recuo), adiou, ou a reserva venceu |
 | `working` | `input_required` | Espera uma aprovação, uma pessoa ou a próxima consulta de um efeito em `unknown`. A hora de acordar é o prazo da espera |
-| `input_required` | `working` | Chegou o que se esperava, ou o prazo venceu. Quem retoma lê a decisão e o relógio no banco, e só então age ou encerra |
+| `input_required` | `working` | Chegou o que se esperava, ou o prazo venceu. Quem retoma lê a decisão e o relógio no banco, e só então age ou encerra. A volta soma tentativa, como toda reserva; esperar de novo a devolve |
 | `submitted`, `working` | `rejected` | Recusada antes de qualquer efeito |
 | `working` | `completed` | Todos os passos fecharam, e nenhum efeito está em `unknown` |
 | qualquer aberto | `canceled` | Uma pessoa cancelou, ou uma regra encerrou. Quem está em `working` para no próximo passo, e é ele que grava o fim |
@@ -274,7 +277,8 @@ cada um. Referência mostra onde a peça está, e não que ela cumpre tudo o que
   fazer com a batida perdida; o que a suspensão da organização para.
 - **Contratos.** O gatilho cria a execução na transação em que o fato é gravado, com a **chave da
   demanda** tirada da identidade do fato: a origem e o id do evento, ou o nome da rotina e a hora marcada
-  da batida. O mesmo fato duas vezes devolve a execução que já existe. *Classe: contrato.* Gatilho por
+  da batida. O mesmo fato duas vezes devolve a execução que já existe; se o conteúdo mudou, quem pediu é
+  avisado de que vale o primeiro. *Classe: contrato.* Gatilho por
   fato: tipo do evento e quem o emitiu. Rotina: agenda, fuso, última execução com sucesso, próxima.
 - **Invariantes.** Fila acorda por notificação, e não por consulta em laço (lições A5 e F4). A
   rotina confere o acesso antes, e avisa quando entrega zero (lição H5). Batidas perdidas viram

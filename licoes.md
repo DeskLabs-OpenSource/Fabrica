@@ -7,6 +7,8 @@
 ## Como ler
 
 - **P1** é o primeiro produto (DeskcommCRM). **P2** é o segundo (DeskVoice).
+- **Fundação de ensaio** é um produto descartável, feito às cegas só com este manual e auditado por outro
+  agente. O erro foi medido nele; a regra que saiu dali ainda não rodou em produto nenhum.
 - A coluna "Onde ver" aponta para a implementação de referência no repositório do P2, quando
   existe. **Ela mostra onde a peça está, e não que a peça já rodou.** O que a referência tem
   configurado e ainda não exercitou está em [`referencia.md`](referencia.md).
@@ -320,6 +322,10 @@ capítulo".
 | S10 | P1: a nova tentativa vinha sem espera, e um limite passageiro do provedor matou uma leva de tarefas em segundos. P2: a tarefa que esgota as tentativas fica marcada na fila, os passos seguintes não acontecem, e quase nenhuma abre pendência (achado de leitura) | Recuo crescente entre tentativas. A falha definitiva e a pendência visível são gravadas na mesma transação | Conformidade 19.7 e 19.8 | — |
 | S11 | P2: o fim da ligação era gravado numa transação e as tarefas seguintes em outras. Uma falha entre elas deixa a ligação encerrada sem resumo nem revisão, e nada a procura. Os outros encerramentos do produto fazem tudo junto. Achado de leitura | O estado final, o evento e o próximo passo entram na mesma transação | Conformidade 19.9 | `apps/voice/src/ivr-session.ts` (o encerramento que faz junto) |
 | S12 | P1: o recibo guardava "falhou" como resposta final de um envio que podia ter saído, e a mesma chave repetia essa resposta pela validade inteira. Achado de leitura | O recibo guarda o efeito. `unknown` pode mudar para `applied` ou `not_applied`; os outros não mudam | Conformidade 19.4 | — |
+| S13 | Fundação de ensaio: a resposta se perdeu com o efeito aplicado, e a pessoa cancelou durante a dúvida. A execução encerrou, ninguém mais consultou, e a verba ficou reservada para sempre. Resolver a pendência não tocava no efeito nem na verba | Prazo e cancelamento consultam uma vez antes de encerrar. A reconciliação alcança execução terminada, e a decisão da pessoa grava o `outcome` e acerta a verba | Conformidade 19.13 | — |
+| S14 | Fundação de ensaio: o teto do mês era copiado na primeira reserva. Reduzido depois, não valia, e mais um gasto saiu | O limite se lê da configuração no ato de reservar | Conformidade 19.11 | — |
+| S15 | Fundação de ensaio: um processo congelado no meio da transação segurou a linha. A reserva venceu, e nenhum outro conseguiu recolhê-la | A transação tem prazo no banco, menor que o da reserva | Conformidade 19.6 | — |
+| S16 | Fundação de ensaio: qualquer membro resolvia pendência de quem aprova, e o texto a aprovar ia à tela com caracteres que invertem a leitura. Achado de leitura | O papel é conferido no comando que grava a decisão. O caractere que não aparece é mostrado pelo código dele | Conformidade 19.10 | — |
 
 ## T. Avaliação da autonomia
 
@@ -330,3 +336,4 @@ capítulo".
 | T3 | P2: no teste por voz, a trava de efeito externo valia só durante a conversa. As rotinas do fim da ligação ainda mandariam aviso e relatório. Achado na revisão, antes de publicar | A trava de efeito vale até a última rotina da demanda. Ferramenta sem resposta escrita reprova o teste, e não vai para a produção | Conformidade 20.7 | `docs/decisions/0024-playground-de-ligacao.md` |
 | T4 | Uma decisão entregue a um modelo passou para outro, mais barato, sem conjunto de casos. O custo caiu, e a qualidade não foi medida | Trocar modelo, instrução ou ferramenta pede o conjunto de casos antes e depois, com critério escrito antes e piso absoluto para o dano | Conformidade 20.5 | — |
 | T5 | A amostra de casos reais que serviria para validar um classificador não tinha nenhum exemplo do que ele procura. Um que respondesse sempre "não" acertaria tudo | O conjunto contém o dano e o caso legítimo parecido, em pares que diferem num fato só. A régua reprova quem responde sempre igual | Conformidade 20.6 | — |
+| T6 | Fundação de ensaio: treze sabotagens constavam como feitas, sem comando nem saída guardados. Outro auditor fez doze, e quatro proteções não tinham teste que as guardasse. Sem uma delas, o efeito existia e o registro dizia que não | A sabotagem guarda o comando e a saída. Quem audita sabota proteções que o autor não listou | Conformidade 20.3 | — |

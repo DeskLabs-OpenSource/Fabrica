@@ -15,6 +15,8 @@
 
 ### Se ninguém responder em <N> dias, vale: <opção>
 
+<Ou, se é só do dono: "vale <opção> como [provisório], até a fatia vertical".>
+
 ### Não medido
 
 <O que quem escreveu não conferiu, e que poderia mudar a recomendação.>

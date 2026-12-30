@@ -10,7 +10,7 @@ Ao fundar um produto, clone o repositório de referência numa pasta só de leit
 antes de escrever a sua. O que você trouxer entra no arquivo de créditos do produto novo.
 
 ```bash
-git clone --depth 1 https://github.com/DeskLabs-OpenSource/DeskVoice.git ~/.desklabs/referencia
+git clone --depth 1 https://github.com/DeskLabs-OpenSource/DeskVoice.git "${FABRICA_REFERENCIA:-$HOME/.desklabs/referencia}"
 ```
 
 Três avisos:
